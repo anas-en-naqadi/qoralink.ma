@@ -1,5 +1,0 @@
-2026-10-12T00:29:12+00:00 WARNING Email "admin_payment_gateway_enabled" failed to send: Impossible d’instancier la fonction mail. CONTEXT: {"email_type":"admin_payment_gateway_enabled","status":"failed","recipient":"admin","WC_Gateway_COD":null}
-2026-10-12T00:34:17+00:00 WARNING Email "new_order" for order #1733 failed to send: Impossible d’instancier la fonction mail. CONTEXT: {"email_type":"new_order","status":"failed","recipient":"admin","order":1733}
-2026-10-12T00:34:17+00:00 WARNING Email "customer_processing_order" for order #1733 failed to send: Impossible d’instancier la fonction mail. CONTEXT: {"email_type":"customer_processing_order","status":"failed","recipient":"guest","order":1733}
-2026-10-12T00:51:24+00:00 WARNING Email "new_order" for order #1734 failed to send: Impossible d’instancier la fonction mail. CONTEXT: {"email_type":"new_order","status":"failed","recipient":"admin","order":1734}
-2026-10-12T00:51:25+00:00 WARNING Email "customer_processing_order" for order #1734 failed to send: Impossible d’instancier la fonction mail. CONTEXT: {"email_type":"customer_processing_order","status":"failed","recipient":"guest","order":1734}

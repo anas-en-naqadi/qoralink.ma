@@ -19,13 +19,72 @@ $attributes = isset( $attributes ) && is_array( $attributes ) ? $attributes : ar
 
 $logo_url            = ! empty( $attributes['logoUrl'] ) ? esc_url( $attributes['logoUrl'] ) : '';
 $logo_alt            = ! empty( $attributes['logoAlt'] ) ? sanitize_text_field( $attributes['logoAlt'] ) : get_bloginfo( 'name' );
-$search_placeholder  = ! empty( $attributes['searchPlaceholder'] ) ? sanitize_text_field( $attributes['searchPlaceholder'] ) : esc_attr__( 'Search for laptops, accessories, audio, and more...', 'woodmart-child' );
+$search_placeholder      = isset( $attributes['searchPlaceholder'] ) && '' !== trim( (string) $attributes['searchPlaceholder'] ) ? sanitize_text_field( $attributes['searchPlaceholder'] ) : __( 'Search for laptops, accessories, audio, and more...', 'woodmart-child' );
+$search_suggestions_text = isset( $attributes['searchSuggestionsText'] ) && '' !== trim( (string) $attributes['searchSuggestionsText'] ) ? sanitize_text_field( $attributes['searchSuggestionsText'] ) : __( 'Suggested Products', 'woodmart-child' );
+$search_searching_text   = isset( $attributes['searchSearchingText'] ) && '' !== trim( (string) $attributes['searchSearchingText'] ) ? sanitize_text_field( $attributes['searchSearchingText'] ) : __( 'Searching products...', 'woodmart-child' );
+$search_no_results_text  = isset( $attributes['searchNoResultsText'] ) && '' !== trim( (string) $attributes['searchNoResultsText'] ) ? sanitize_text_field( $attributes['searchNoResultsText'] ) : __( 'No products found for', 'woodmart-child' );
+$search_view_all_text    = isset( $attributes['searchViewAllText'] ) && '' !== trim( (string) $attributes['searchViewAllText'] ) ? sanitize_text_field( $attributes['searchViewAllText'] ) : __( 'View all results', 'woodmart-child' );
+$search_clear_label      = isset( $attributes['searchClearLabel'] ) && '' !== trim( (string) $attributes['searchClearLabel'] ) ? sanitize_text_field( $attributes['searchClearLabel'] ) : __( 'Clear search', 'woodmart-child' );
+$search_submit_label     = isset( $attributes['searchSubmitLabel'] ) && '' !== trim( (string) $attributes['searchSubmitLabel'] ) ? sanitize_text_field( $attributes['searchSubmitLabel'] ) : __( 'Search', 'woodmart-child' );
 $morocco_notice_text = isset( $attributes['moroccoNoticeText'] ) ? sanitize_text_field( $attributes['moroccoNoticeText'] ) : esc_html__( 'Fast delivery across Morocco', 'woodmart-child' );
 $show_deals_red      = ! isset( $attributes['showDealsRed'] ) || ! empty( $attributes['showDealsRed'] );
 $show_morocco_notice = ! isset( $attributes['showMoroccoNotice'] ) || ! empty( $attributes['showMoroccoNotice'] );
 $show_wishlist       = ! isset( $attributes['showWishlist'] ) || ! empty( $attributes['showWishlist'] );
 $show_account        = ! isset( $attributes['showAccount'] ) || ! empty( $attributes['showAccount'] );
 $show_cart           = ! isset( $attributes['showCart'] ) || ! empty( $attributes['showCart'] );
+
+$account_label       = isset( $attributes['accountLabel'] ) ? sanitize_text_field( $attributes['accountLabel'] ) : __( 'Account', 'woodmart-child' );
+$wishlist_label      = isset( $attributes['wishlistLabel'] ) ? sanitize_text_field( $attributes['wishlistLabel'] ) : __( 'Wishlist', 'woodmart-child' );
+$cart_label          = isset( $attributes['cartLabel'] ) ? sanitize_text_field( $attributes['cartLabel'] ) : __( 'Cart', 'woodmart-child' );
+$track_order_label   = isset( $attributes['trackOrderLabel'] ) ? sanitize_text_field( $attributes['trackOrderLabel'] ) : __( 'Track Order', 'woodmart-child' );
+$deals_label                 = isset( $attributes['dealsLabel'] ) && '' !== trim( (string) $attributes['dealsLabel'] ) ? sanitize_text_field( $attributes['dealsLabel'] ) : __( 'Deals', 'woodmart-child' );
+$deals_url_raw               = isset( $attributes['dealsUrl'] ) ? trim( (string) $attributes['dealsUrl'] ) : '/shop/?on_sale=1';
+$drawer_title                = isset( $attributes['drawerTitle'] ) && '' !== trim( (string) $attributes['drawerTitle'] ) ? sanitize_text_field( $attributes['drawerTitle'] ) : __( 'Categories', 'woodmart-child' );
+$about_label                 = isset( $attributes['aboutLabel'] ) ? sanitize_text_field( $attributes['aboutLabel'] ) : __( 'About Us', 'woodmart-child' );
+$about_url_raw               = isset( $attributes['aboutUrl'] ) ? trim( (string) $attributes['aboutUrl'] ) : '';
+$contact_label               = isset( $attributes['contactLabel'] ) ? sanitize_text_field( $attributes['contactLabel'] ) : __( 'Contact Us', 'woodmart-child' );
+$contact_url_raw             = isset( $attributes['contactUrl'] ) ? trim( (string) $attributes['contactUrl'] ) : '';
+$shop_label                  = isset( $attributes['shopLabel'] ) ? sanitize_text_field( $attributes['shopLabel'] ) : __( 'Boutique', 'woodmart-child' );
+$shop_url_raw                = isset( $attributes['shopUrl'] ) ? trim( (string) $attributes['shopUrl'] ) : '';
+$home_aria_label             = isset( $attributes['homeAriaLabel'] ) && '' !== trim( (string) $attributes['homeAriaLabel'] ) ? sanitize_text_field( $attributes['homeAriaLabel'] ) : $logo_alt;
+$main_nav_aria_label         = isset( $attributes['mainNavAriaLabel'] ) && '' !== trim( (string) $attributes['mainNavAriaLabel'] ) ? sanitize_text_field( $attributes['mainNavAriaLabel'] ) : __( 'Main Product Categories', 'woodmart-child' );
+$mobile_toggle_label         = isset( $attributes['mobileToggleLabel'] ) && '' !== trim( (string) $attributes['mobileToggleLabel'] ) ? sanitize_text_field( $attributes['mobileToggleLabel'] ) : __( 'Toggle navigation menu', 'woodmart-child' );
+$mobile_nav_aria_label       = isset( $attributes['mobileNavAriaLabel'] ) && '' !== trim( (string) $attributes['mobileNavAriaLabel'] ) ? sanitize_text_field( $attributes['mobileNavAriaLabel'] ) : __( 'Mobile Navigation', 'woodmart-child' );
+$drawer_close_label          = isset( $attributes['drawerCloseLabel'] ) && '' !== trim( (string) $attributes['drawerCloseLabel'] ) ? sanitize_text_field( $attributes['drawerCloseLabel'] ) : __( 'Close navigation drawer', 'woodmart-child' );
+$mobile_submenu_toggle_fmt   = isset( $attributes['mobileSubmenuToggleFormat'] ) && '' !== trim( (string) $attributes['mobileSubmenuToggleFormat'] ) ? sanitize_text_field( $attributes['mobileSubmenuToggleFormat'] ) : __( 'Toggle %s subcategories', 'woodmart-child' );
+
+if ( ! function_exists( 'qora_resolve_header_link_url' ) ) {
+	/**
+	 * Resolves a block attribute link URL against home_url(), falling back when blank.
+	 *
+	 * @param string $raw_url      Admin-configured URL or relative path.
+	 * @param string $fallback_url Fallback absolute URL.
+	 * @return string Resolved URL.
+	 */
+	function qora_resolve_header_link_url( $raw_url, $fallback_url ) {
+		$raw_url = trim( (string) $raw_url );
+		if ( '' === $raw_url ) {
+			return $fallback_url;
+		}
+		if (
+			0 === strpos( $raw_url, 'http://' ) ||
+			0 === strpos( $raw_url, 'https://' ) ||
+			0 === strpos( $raw_url, '#' ) ||
+			0 === strpos( $raw_url, 'mailto:' ) ||
+			0 === strpos( $raw_url, 'tel:' )
+		) {
+			return $raw_url;
+		}
+		return rtrim( home_url(), '/' ) . '/' . ltrim( $raw_url, '/' );
+	}
+}
+
+$format_submenu_toggle_label = function ( $cat_name ) use ( $mobile_submenu_toggle_fmt ) {
+	if ( false !== strpos( $mobile_submenu_toggle_fmt, '%s' ) ) {
+		return sprintf( $mobile_submenu_toggle_fmt, $cat_name );
+	}
+	return trim( $mobile_submenu_toggle_fmt . ' ' . $cat_name );
+};
 
 // Dynamically fetch parent/child WooCommerce categories from DB
 $category_tree = function_exists( 'qora_get_header_category_tree' ) ? qora_get_header_category_tree() : array();
@@ -44,7 +103,7 @@ if ( function_exists( 'WC' ) && is_object( WC()->cart ) && method_exists( WC()->
 $cart_url     = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
 $account_url  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
 $wishlist_url = function_exists( 'woodmart_get_wishlist_page_url' ) ? woodmart_get_wishlist_page_url() : home_url( '/wishlist/' );
-$deals_url    = home_url( '/shop/?on_sale=1' );
+$deals_url = qora_resolve_header_link_url( $deals_url_raw, home_url( '/shop/?on_sale=1' ) );
 
 $tracking_url = home_url( '/my-account/orders/' );
 $tracking_slugs = array( 'order-tracking', 'track-order', 'tracking', 'suivi-de-commande', 'suivi-commande' );
@@ -59,7 +118,7 @@ if ( function_exists( 'wc_get_account_endpoint_url' ) && $tracking_url === home_
 	$tracking_url = wc_get_account_endpoint_url( 'orders' );
 }
 
-// Website Links: About Us, Contact Us, Shop (for mobile drawer)
+// Resolve the mobile quick links and the shared shop link.
 $about_url   = home_url( '/about-us/' );
 $about_slugs = array( 'about-us', 'about', 'a-propos', 'qui-sommes-nous' );
 foreach ( $about_slugs as $slug ) {
@@ -80,7 +139,28 @@ foreach ( $contact_slugs as $slug ) {
 	}
 }
 
-$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+$about_url   = qora_resolve_header_link_url( $about_url_raw, $about_url );
+$contact_url = qora_resolve_header_link_url( $contact_url_raw, $contact_url );
+$shop_url    = qora_resolve_header_link_url( $shop_url_raw, function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) );
+
+$custom_links = array();
+foreach ( (array) ( $attributes['customLinks'] ?? array() ) as $link ) {
+	if ( ! is_array( $link ) || ! is_string( $link['name'] ?? null ) || ! is_string( $link['url'] ?? null ) ) {
+		continue;
+	}
+
+	$name = sanitize_text_field( $link['name'] );
+	$url  = esc_url_raw( trim( $link['url'] ), array( 'http', 'https', 'mailto', 'tel' ) );
+	if ( '' === $name || '' === $url ) {
+		continue;
+	}
+
+	if ( '/' === substr( $url, 0, 1 ) && '//' !== substr( $url, 0, 2 ) ) {
+		$url = home_url( $url );
+	}
+
+	$custom_links[] = array( 'name' => $name, 'url' => $url );
+}
 
 $search_query = esc_attr( get_search_query() );
 
@@ -101,7 +181,7 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 				<button
 					type="button"
 					class="qora-site-header__mobile-toggle qora-mobile-toggle"
-					aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'woodmart-child' ); ?>"
+					aria-label="<?php echo esc_attr( $mobile_toggle_label ); ?>"
 					aria-controls="qora-mobile-drawer"
 					aria-expanded="false"
 					data-toggle="qora-mobile-drawer"
@@ -114,7 +194,7 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 				</button>
 
 				<!-- Brand Logo (Centered on X for tablet/mobile, left on desktop) -->
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="qora-site-header__logo qora-logo" aria-label="<?php esc_attr_e( 'Qoralink Home', 'woodmart-child' ); ?>">
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="qora-site-header__logo qora-logo" aria-label="<?php echo esc_attr( $home_aria_label ); ?>">
 					<?php if ( ! empty( $logo_url ) ) : ?>
 						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( $logo_alt ); ?>" class="qora-logo-img" />
 					<?php else : ?>
@@ -131,7 +211,15 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 				</a>
 
 				<!-- WooCommerce Product Search Bar -->
-				<div class="qora-site-header__search qora-header-search" data-qora-live-search>
+				<div
+					class="qora-site-header__search qora-header-search"
+					data-qora-live-search
+					data-search-suggestions="<?php echo esc_attr( $search_suggestions_text ); ?>"
+					data-search-searching="<?php echo esc_attr( $search_searching_text ); ?>"
+					data-search-no-results="<?php echo esc_attr( $search_no_results_text ); ?>"
+					data-search-view-all="<?php echo esc_attr( $search_view_all_text ); ?>"
+					data-search-clear-label="<?php echo esc_attr( $search_clear_label ); ?>"
+				>
 					<form role="search" method="get" class="qora-header-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 						<input type="hidden" name="post_type" value="product" />
 						<div class="qora-search-input-wrapper">
@@ -147,16 +235,16 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 								aria-expanded="false"
 								aria-haspopup="listbox"
 								aria-controls="qora-search-listbox-desktop"
-								aria-label="<?php esc_attr_e( 'Search products', 'woodmart-child' ); ?>"
+								aria-label="<?php echo esc_attr( $search_placeholder ); ?>"
 							/>
 							<span class="qora-search-spinner" aria-hidden="true"></span>
-							<button type="button" class="qora-search-clear" aria-label="<?php esc_attr_e( 'Clear search', 'woodmart-child' ); ?>" hidden>
+							<button type="button" class="qora-search-clear" aria-label="<?php echo esc_attr( $search_clear_label ); ?>" hidden>
 								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 									<line x1="18" y1="6" x2="6" y2="18"></line>
 									<line x1="6" y1="6" x2="18" y2="18"></line>
 								</svg>
 							</button>
-							<button type="submit" class="qora-site-header__search-btn qora-search-submit" aria-label="<?php esc_attr_e( 'Search', 'woodmart-child' ); ?>">
+							<button type="submit" class="qora-site-header__search-btn qora-search-submit" aria-label="<?php echo esc_attr( $search_submit_label ); ?>">
 								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 									<circle cx="11" cy="11" r="8"></circle>
 									<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -167,7 +255,7 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 							id="qora-search-listbox-desktop"
 							class="qora-search-dropdown"
 							role="listbox"
-							aria-label="<?php esc_attr_e( 'Suggested Products', 'woodmart-child' ); ?>"
+							aria-label="<?php echo esc_attr( $search_suggestions_text ); ?>"
 							hidden
 						></div>
 					</form>
@@ -177,34 +265,38 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 				<ul class="qora-site-header__actions qora-header-actions">
 					<?php if ( $show_account ) : ?>
 						<li class="qora-site-header__action-item qora-site-header__action-item--account">
-							<a href="<?php echo esc_url( $account_url ); ?>" class="qora-site-header__action-link qora-header-action qora-account-link" aria-label="<?php esc_attr_e( 'My Account', 'woodmart-child' ); ?>">
+							<a href="<?php echo esc_url( $account_url ); ?>" class="qora-site-header__action-link qora-header-action qora-account-link" aria-label="<?php echo esc_attr( '' !== $account_label ? $account_label : __( 'My Account', 'woodmart-child' ) ); ?>">
 								<span class="qora-site-header__action-icon">
 									<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
 										<circle cx="12" cy="7" r="4"></circle>
 									</svg>
 								</span>
-								<span class="qora-site-header__action-label qora-action-label"><?php esc_html_e( 'Account', 'woodmart-child' ); ?></span>
+								<?php if ( '' !== $account_label ) : ?>
+									<span class="qora-site-header__action-label qora-action-label"><?php echo esc_html( $account_label ); ?></span>
+								<?php endif; ?>
 							</a>
 						</li>
 					<?php endif; ?>
 
 					<?php if ( $show_wishlist ) : ?>
 						<li class="qora-site-header__action-item qora-site-header__action-item--wishlist">
-							<a href="<?php echo esc_url( $wishlist_url ); ?>" class="qora-site-header__action-link qora-header-action qora-wishlist-link" aria-label="<?php esc_attr_e( 'Wishlist', 'woodmart-child' ); ?>">
+							<a href="<?php echo esc_url( $wishlist_url ); ?>" class="qora-site-header__action-link qora-header-action qora-wishlist-link" aria-label="<?php echo esc_attr( '' !== $wishlist_label ? $wishlist_label : __( 'Wishlist', 'woodmart-child' ) ); ?>">
 								<span class="qora-site-header__action-icon">
 									<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
 									</svg>
 								</span>
-								<span class="qora-site-header__action-label qora-action-label"><?php esc_html_e( 'Wishlist', 'woodmart-child' ); ?></span>
+								<?php if ( '' !== $wishlist_label ) : ?>
+									<span class="qora-site-header__action-label qora-action-label"><?php echo esc_html( $wishlist_label ); ?></span>
+								<?php endif; ?>
 							</a>
 						</li>
 					<?php endif; ?>
 
 					<?php if ( $show_cart ) : ?>
 						<li class="qora-site-header__action-item qora-site-header__action-item--cart">
-							<a href="<?php echo esc_url( $cart_url ); ?>" class="qora-site-header__action-link qora-site-header__cart-link qora-header-action qora-cart-link cart-widget-opener" aria-label="<?php esc_attr_e( 'View Cart', 'woodmart-child' ); ?>">
+							<a href="<?php echo esc_url( $cart_url ); ?>" class="qora-site-header__action-link qora-site-header__cart-link qora-header-action qora-cart-link cart-widget-opener" aria-label="<?php echo esc_attr( '' !== $cart_label ? $cart_label : __( 'View Cart', 'woodmart-child' ) ); ?>">
 								<span class="qora-site-header__action-icon qora-site-header__cart-icon-wrap qora-cart-icon-wrapper">
 									<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 										<circle cx="9" cy="21" r="1"></circle>
@@ -213,23 +305,27 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 									</svg>
 									<span class="qora-cart-badge qora-cart-count"><?php echo esc_html( (int) $cart_count ); ?></span>
 								</span>
-								<span class="qora-site-header__action-label qora-action-label"><?php esc_html_e( 'Cart', 'woodmart-child' ); ?></span>
+								<?php if ( '' !== $cart_label ) : ?>
+									<span class="qora-site-header__action-label qora-action-label"><?php echo esc_html( $cart_label ); ?></span>
+								<?php endif; ?>
 							</a>
 						</li>
 					<?php endif; ?>
 
 					<!-- Mobile/Tablet Only: Single High-Utility Order Tracking Icon Link -->
 					<li class="qora-site-header__action-item qora-site-header__action-item--tracking">
-						<a href="<?php echo esc_url( $tracking_url ); ?>" class="qora-site-header__action-link qora-header-action qora-tracking-link" aria-label="<?php esc_attr_e( 'Track Order', 'woodmart-child' ); ?>" title="<?php esc_attr_e( 'Track Order', 'woodmart-child' ); ?>">
+						<a href="<?php echo esc_url( $tracking_url ); ?>" class="qora-site-header__action-link qora-header-action qora-tracking-link" aria-label="<?php echo esc_attr( '' !== $track_order_label ? $track_order_label : __( 'Track Order', 'woodmart-child' ) ); ?>" title="<?php echo esc_attr( '' !== $track_order_label ? $track_order_label : __( 'Track Order', 'woodmart-child' ) ); ?>">
 							<span class="qora-site-header__action-icon qora-tracking-icon-wrap">
 								<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 									<rect x="1" y="3" width="15" height="13"></rect>
-									<polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+									<polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
 									<circle cx="5.5" cy="18.5" r="2.5"></circle>
 									<circle cx="18.5" cy="18.5" r="2.5"></circle>
 								</svg>
 							</span>
-							<span class="qora-site-header__action-label qora-action-label"><?php esc_html_e( 'Track Order', 'woodmart-child' ); ?></span>
+							<?php if ( '' !== $track_order_label ) : ?>
+								<span class="qora-site-header__action-label qora-action-label"><?php echo esc_html( $track_order_label ); ?></span>
+							<?php endif; ?>
 						</a>
 					</li>
 				</ul>
@@ -243,8 +339,24 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 		<div class="qora-site-header__nav-row qora-header-nav-row">
 			<div class="qora-site-header__nav-inner qora-header-container qora-nav-container">
 
-				<nav class="qora-site-header__nav qora-site-nav" aria-label="<?php esc_attr_e( 'Main Product Categories', 'woodmart-child' ); ?>">
+				<nav class="qora-site-header__nav qora-site-nav" aria-label="<?php echo esc_attr( $main_nav_aria_label ); ?>">
 					<ul class="qora-site-header__menu qora-nav-list">
+						<?php if ( '' !== $shop_label ) : ?>
+							<li class="qora-site-header__menu-item qora-nav-item">
+								<a href="<?php echo esc_url( $shop_url ); ?>" class="qora-site-header__menu-link qora-nav-link">
+									<span class="qora-nav-link__text"><?php echo esc_html( $shop_label ); ?></span>
+								</a>
+							</li>
+						<?php endif; ?>
+
+						<?php foreach ( $custom_links as $link ) : ?>
+							<li class="qora-site-header__menu-item qora-nav-item">
+								<a href="<?php echo esc_url( $link['url'] ); ?>" class="qora-site-header__menu-link qora-nav-link">
+									<span class="qora-nav-link__text"><?php echo esc_html( $link['name'] ); ?></span>
+								</a>
+							</li>
+						<?php endforeach; ?>
+
 						<?php foreach ( $category_tree as $cat ) :
 							$has_children = ! empty( $cat['children'] ) && is_array( $cat['children'] );
 							$li_classes   = 'qora-site-header__menu-item qora-nav-item' . ( $has_children ? ' has-children' : '' );
@@ -294,7 +406,7 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 						<?php if ( $show_deals_red ) : ?>
 							<li class="qora-site-header__menu-item qora-nav-item qora-site-header__menu-item--deals qora-nav-deals deals">
 								<a href="<?php echo esc_url( $deals_url ); ?>" class="qora-site-header__menu-link qora-nav-link qora-menu-link--deals">
-									<span class="qora-nav-link__text"><?php esc_html_e( 'Deals', 'woodmart-child' ); ?></span>
+									<span class="qora-nav-link__text"><?php echo esc_html( $deals_label ); ?></span>
 								</a>
 							</li>
 						<?php endif; ?>
@@ -327,17 +439,17 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 			class="qora-mobile-drawer"
 			role="dialog"
 			aria-modal="true"
-			aria-label="<?php esc_attr_e( 'Mobile Navigation', 'woodmart-child' ); ?>"
+			aria-label="<?php echo esc_attr( $mobile_nav_aria_label ); ?>"
 			tabindex="-1"
 		>
 			<div class="qora-drawer-content">
 
 				<div class="qora-mobile-drawer__header qora-drawer-header">
-					<span class="qora-drawer-title"><?php esc_html_e( 'Categories', 'woodmart-child' ); ?></span>
+					<span class="qora-drawer-title"><?php echo esc_html( $drawer_title ); ?></span>
 					<button
 						type="button"
 						class="qora-mobile-drawer__close qora-drawer-close"
-						aria-label="<?php esc_attr_e( 'Close navigation drawer', 'woodmart-child' ); ?>"
+						aria-label="<?php echo esc_attr( $drawer_close_label ); ?>"
 						data-close-drawer
 					>
 						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -347,7 +459,15 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 					</button>
 				</div>
 
-				<div class="qora-mobile-drawer__search qora-drawer-search" data-qora-live-search>
+				<div
+					class="qora-mobile-drawer__search qora-drawer-search"
+					data-qora-live-search
+					data-search-suggestions="<?php echo esc_attr( $search_suggestions_text ); ?>"
+					data-search-searching="<?php echo esc_attr( $search_searching_text ); ?>"
+					data-search-no-results="<?php echo esc_attr( $search_no_results_text ); ?>"
+					data-search-view-all="<?php echo esc_attr( $search_view_all_text ); ?>"
+					data-search-clear-label="<?php echo esc_attr( $search_clear_label ); ?>"
+				>
 					<form role="search" method="get" class="qora-mobile-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 						<input type="hidden" name="post_type" value="product" />
 						<div class="qora-search-input-wrapper">
@@ -363,16 +483,16 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 								aria-expanded="false"
 								aria-haspopup="listbox"
 								aria-controls="qora-search-listbox-mobile"
-								aria-label="<?php esc_attr_e( 'Search products', 'woodmart-child' ); ?>"
+								aria-label="<?php echo esc_attr( $search_placeholder ); ?>"
 							/>
 							<span class="qora-search-spinner" aria-hidden="true"></span>
-							<button type="button" class="qora-search-clear" aria-label="<?php esc_attr_e( 'Clear search', 'woodmart-child' ); ?>" hidden>
+							<button type="button" class="qora-search-clear" aria-label="<?php echo esc_attr( $search_clear_label ); ?>" hidden>
 								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 									<line x1="18" y1="6" x2="6" y2="18"></line>
 									<line x1="6" y1="6" x2="18" y2="18"></line>
 								</svg>
 							</button>
-							<button type="submit" class="qora-site-header__search-btn qora-mobile-search-submit qora-search-submit" aria-label="<?php esc_attr_e( 'Search', 'woodmart-child' ); ?>">
+							<button type="submit" class="qora-site-header__search-btn qora-mobile-search-submit qora-search-submit" aria-label="<?php echo esc_attr( $search_submit_label ); ?>">
 								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 									<circle cx="11" cy="11" r="8"></circle>
 									<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -383,14 +503,34 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 							id="qora-search-listbox-mobile"
 							class="qora-search-dropdown qora-search-dropdown--mobile"
 							role="listbox"
-							aria-label="<?php esc_attr_e( 'Suggested Products', 'woodmart-child' ); ?>"
+							aria-label="<?php echo esc_attr( $search_suggestions_text ); ?>"
 							hidden
 						></div>
 					</form>
 				</div>
 
-				<nav class="qora-drawer-nav" aria-label="<?php esc_attr_e( 'Mobile Category Menu', 'woodmart-child' ); ?>">
+				<nav class="qora-drawer-nav" aria-label="<?php echo esc_attr( $mobile_nav_aria_label ); ?>">
 					<ul class="qora-mobile-menu">
+						<?php if ( '' !== $shop_label ) : ?>
+							<li class="qora-mobile-menu__item qora-mobile-nav-item">
+								<div class="qora-mobile-menu__item-row">
+									<a href="<?php echo esc_url( $shop_url ); ?>" class="qora-mobile-menu__link qora-mobile-nav-link">
+										<span><?php echo esc_html( $shop_label ); ?></span>
+									</a>
+								</div>
+							</li>
+						<?php endif; ?>
+
+						<?php foreach ( $custom_links as $link ) : ?>
+							<li class="qora-mobile-menu__item qora-mobile-nav-item">
+								<div class="qora-mobile-menu__item-row">
+									<a href="<?php echo esc_url( $link['url'] ); ?>" class="qora-mobile-menu__link qora-mobile-nav-link">
+										<span><?php echo esc_html( $link['name'] ); ?></span>
+									</a>
+								</div>
+							</li>
+						<?php endforeach; ?>
+
 						<?php foreach ( $category_tree as $cat ) :
 							$has_children = ! empty( $cat['children'] ) && is_array( $cat['children'] );
 							?>
@@ -404,7 +544,7 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 											type="button"
 											class="qora-mobile-accordion-toggle"
 											aria-expanded="false"
-											aria-label="<?php echo esc_attr( sprintf( __( 'Toggle %s subcategories', 'woodmart-child' ), $cat['name'] ) ); ?>"
+											aria-label="<?php echo esc_attr( $format_submenu_toggle_label( $cat['name'] ) ); ?>"
 										>
 											<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 												<polyline points="6 9 12 15 18 9"></polyline>
@@ -427,7 +567,7 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 															type="button"
 															class="qora-mobile-accordion-toggle qora-mobile-accordion-toggle--sub"
 															aria-expanded="false"
-															aria-label="<?php echo esc_attr( sprintf( __( 'Toggle %s subcategories', 'woodmart-child' ), $child['name'] ) ); ?>"
+															aria-label="<?php echo esc_attr( $format_submenu_toggle_label( $child['name'] ) ); ?>"
 														>
 															<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 																<polyline points="6 9 12 15 18 9"></polyline>
@@ -456,39 +596,36 @@ $wrapper_attributes = function_exists( 'get_block_wrapper_attributes' )
 						<?php if ( $show_deals_red ) : ?>
 							<li class="qora-mobile-menu__item qora-mobile-nav-item qora-mobile-menu__item--deals qora-nav-deals deals">
 								<a href="<?php echo esc_url( $deals_url ); ?>" class="qora-mobile-menu__link qora-mobile-nav-link qora-menu-link--deals">
-									<?php esc_html_e( 'Deals', 'woodmart-child' ); ?>
+									<?php echo esc_html( $deals_label ); ?>
 								</a>
 							</li>
 						<?php endif; ?>
 					</ul>
 				</nav>
 
-				<div class="qora-mobile-drawer__actions qora-drawer-actions qora-drawer-site-links">
-					<a href="<?php echo esc_url( $about_url ); ?>" class="qora-drawer-site-link">
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<circle cx="12" cy="12" r="10"></circle>
-							<line x1="12" y1="16" x2="12" y2="12"></line>
-							<line x1="12" y1="8" x2="12.01" y2="8"></line>
-						</svg>
-						<span><?php esc_html_e( 'About Us', 'woodmart-child' ); ?></span>
-					</a>
+				<?php if ( '' !== $about_label || '' !== $contact_label ) : ?>
+					<div class="qora-mobile-drawer__actions qora-drawer-actions qora-drawer-site-links">
+						<?php if ( '' !== $about_label ) : ?>
+							<a href="<?php echo esc_url( $about_url ); ?>" class="qora-drawer-site-link">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<circle cx="12" cy="12" r="10"></circle>
+									<line x1="12" y1="16" x2="12" y2="12"></line>
+									<line x1="12" y1="8" x2="12.01" y2="8"></line>
+								</svg>
+								<span><?php echo esc_html( $about_label ); ?></span>
+							</a>
+						<?php endif; ?>
 
-					<a href="<?php echo esc_url( $contact_url ); ?>" class="qora-drawer-site-link">
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-						</svg>
-						<span><?php esc_html_e( 'Contact Us', 'woodmart-child' ); ?></span>
-					</a>
-
-					<a href="<?php echo esc_url( $shop_url ); ?>" class="qora-drawer-site-link">
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-							<line x1="3" y1="6" x2="21" y2="6"></line>
-							<path d="M16 10a4 4 0 0 1-8 0"></path>
-						</svg>
-						<span><?php esc_html_e( 'Shop', 'woodmart-child' ); ?></span>
-					</a>
-				</div>
+						<?php if ( '' !== $contact_label ) : ?>
+							<a href="<?php echo esc_url( $contact_url ); ?>" class="qora-drawer-site-link">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+								</svg>
+								<span><?php echo esc_html( $contact_label ); ?></span>
+							</a>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
 
 				<?php if ( $show_morocco_notice && ! empty( $morocco_notice_text ) ) : ?>
 					<div class="qora-mobile-drawer__notice qora-drawer-footer-notice">

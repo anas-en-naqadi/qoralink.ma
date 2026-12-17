@@ -46,9 +46,9 @@
   /* ----------------------------------------------------------------------------
    * 5. Typography
    * ---------------------------------------------------------------------------- */
-  --qora-font-heading: var(--wd-entities-font, var(--wd-title-font));
-  --qora-font-body: var(--wd-text-font);
-  --qora-font-alt: var(--wd-alternative-font, var(--wd-title-font));
+  --qora-font-heading: "Plus Jakarta Sans", var(--wd-entities-font, var(--wd-title-font));
+  --qora-font-body: "Plus Jakarta Sans", var(--wd-text-font);
+  --qora-font-alt: "Plus Jakarta Sans", var(--wd-alternative-font, var(--wd-title-font));
 
   /* ----------------------------------------------------------------------------
    * 6. Container Max-Width & Fluid Gutters

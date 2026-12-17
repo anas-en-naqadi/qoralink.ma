@@ -17,12 +17,7 @@ import {
 	TextControl,
 	ToggleControl,
 	Button,
-	Card,
-	CardBody,
-	Flex,
-	FlexItem,
 } from '@wordpress/components';
-import { useState } from '@wordpress/element';
 
 const DEFAULT_NAV_ITEMS = [
 	{ title: 'Laptops', url: '/product-category/computers/laptops/', isDeals: false },
@@ -40,55 +35,49 @@ export default function Edit( { attributes, setAttributes } ) {
 		logoUrl,
 		logoAlt,
 		searchPlaceholder,
+		searchSuggestionsText,
+		searchSearchingText,
+		searchNoResultsText,
+		searchViewAllText,
+		searchClearLabel,
+		searchSubmitLabel,
 		moroccoNoticeText,
 		showDealsRed,
 		showMoroccoNotice,
 		showWishlist,
 		showAccount,
 		showCart,
+		drawerTitle,
+		aboutLabel,
+		aboutUrl,
+		contactLabel,
+		contactUrl,
+		shopLabel,
+		shopUrl,
+		homeAriaLabel,
+		mainNavAriaLabel,
+		mobileToggleLabel,
+		mobileNavAriaLabel,
+		drawerCloseLabel,
+		mobileSubmenuToggleFormat,
 		navItems,
+		customLinks = [],
 	} = attributes;
 
 	const blockProps = useBlockProps( {
 		className: 'qora-site-header-block qora-header-edit-mode',
 	} );
 
-	// Local state for active editing tab or item expansion
-	const [ editingIndex, setEditingIndex ] = useState( null );
-
 	const currentNavItems = Array.isArray( navItems ) && navItems.length > 0
 		? navItems
 		: DEFAULT_NAV_ITEMS;
 
-	const handleNavItemChange = ( index, field, value ) => {
-		const updated = [ ...currentNavItems ];
-		updated[ index ] = {
-			...updated[ index ],
-			[ field ]: value,
-		};
-		setAttributes( { navItems: updated } );
-	};
-
-	const handleAddNavItem = () => {
-		const updated = [
-			...currentNavItems,
-			{ title: __( 'New Item', 'woodmart-child' ), url: '#', isDeals: false },
-		];
-		setAttributes( { navItems: updated } );
-		setEditingIndex( updated.length - 1 );
-	};
-
-	const handleRemoveNavItem = ( index ) => {
-		const updated = currentNavItems.filter( ( _, i ) => i !== index );
-		setAttributes( { navItems: updated } );
-		if ( editingIndex === index ) {
-			setEditingIndex( null );
-		}
-	};
-
-	const handleResetNavItems = () => {
-		setAttributes( { navItems: DEFAULT_NAV_ITEMS } );
-		setEditingIndex( null );
+	const updateCustomLink = ( index, field, value ) => {
+		setAttributes( {
+			customLinks: customLinks.map( ( link, i ) =>
+				i === index ? { ...link, [ field ]: value } : link
+			),
+		} );
 	};
 
 	return (
@@ -121,12 +110,46 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				{ /* Search Bar Settings */ }
-				<PanelBody title={ __( 'Search Bar Settings', 'woodmart-child' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Search Bar & Live Results Texts', 'woodmart-child' ) } initialOpen={ true }>
 					<TextControl
 						label={ __( 'Search Input Placeholder', 'woodmart-child' ) }
 						value={ searchPlaceholder }
 						onChange={ ( val ) => setAttributes( { searchPlaceholder: val } ) }
 						help={ __( 'Default: "Search for laptops, accessories, audio, and more..."', 'woodmart-child' ) }
+					/>
+					<TextControl
+						label={ __( 'Suggestions Heading', 'woodmart-child' ) }
+						value={ searchSuggestionsText }
+						onChange={ ( val ) => setAttributes( { searchSuggestionsText: val } ) }
+						help={ __( 'Shown at the top of the live search dropdown (e.g. "Suggested Products").', 'woodmart-child' ) }
+					/>
+					<TextControl
+						label={ __( 'Searching Status Text', 'woodmart-child' ) }
+						value={ searchSearchingText }
+						onChange={ ( val ) => setAttributes( { searchSearchingText: val } ) }
+						help={ __( 'Shown while search results are loading (e.g. "Searching products...").', 'woodmart-child' ) }
+					/>
+					<TextControl
+						label={ __( 'No Results Text', 'woodmart-child' ) }
+						value={ searchNoResultsText }
+						onChange={ ( val ) => setAttributes( { searchNoResultsText: val } ) }
+						help={ __( 'Shown before the search query when no products match (e.g. "No products found for").', 'woodmart-child' ) }
+					/>
+					<TextControl
+						label={ __( 'View All Results Text', 'woodmart-child' ) }
+						value={ searchViewAllText }
+						onChange={ ( val ) => setAttributes( { searchViewAllText: val } ) }
+						help={ __( 'Shown at the bottom of the dropdown before the query & count (e.g. "View all results").', 'woodmart-child' ) }
+					/>
+					<TextControl
+						label={ __( 'Clear Button Label (aria-label)', 'woodmart-child' ) }
+						value={ searchClearLabel }
+						onChange={ ( val ) => setAttributes( { searchClearLabel: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Search Button Label (aria-label)', 'woodmart-child' ) }
+						value={ searchSubmitLabel }
+						onChange={ ( val ) => setAttributes( { searchSubmitLabel: val } ) }
 					/>
 				</PanelBody>
 
@@ -164,70 +187,123 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 
-				{ /* Navigation Items Customizer */ }
-				<PanelBody title={ __( 'Navigation Menu Items (8 Items)', 'woodmart-child' ) } initialOpen={ false }>
-					<p style={ { fontSize: '13px', color: '#666', marginBottom: '12px' } }>
-						{ __( 'Configure the categories and quick links displayed in the secondary navigation bar.', 'woodmart-child' ) }
-					</p>
+				{ /* Mobile Drawer & Quick Links */ }
+				<PanelBody title={ __( 'Mobile Drawer & Quick Links', 'woodmart-child' ) } initialOpen={ true }>
+					<TextControl
+						label={ __( 'Mobile Drawer Title', 'woodmart-child' ) }
+						value={ drawerTitle }
+						onChange={ ( val ) => setAttributes( { drawerTitle: val } ) }
+					/>
+					<TextControl
+						label={ __( 'About Link Label', 'woodmart-child' ) }
+						help={ __( 'Leave empty to hide this link from the mobile drawer.', 'woodmart-child' ) }
+						value={ aboutLabel }
+						onChange={ ( val ) => setAttributes( { aboutLabel: val } ) }
+					/>
+					{ aboutLabel && (
+						<TextControl
+							label={ __( 'About Link URL (Optional)', 'woodmart-child' ) }
+							help={ __( 'Leave blank to auto-detect your About page.', 'woodmart-child' ) }
+							value={ aboutUrl }
+							onChange={ ( val ) => setAttributes( { aboutUrl: val } ) }
+						/>
+					) }
+					<TextControl
+						label={ __( 'Contact Link Label', 'woodmart-child' ) }
+						help={ __( 'Leave empty to hide this link from the mobile drawer.', 'woodmart-child' ) }
+						value={ contactLabel }
+						onChange={ ( val ) => setAttributes( { contactLabel: val } ) }
+					/>
+					{ contactLabel && (
+						<TextControl
+							label={ __( 'Contact Link URL (Optional)', 'woodmart-child' ) }
+							help={ __( 'Leave blank to auto-detect your Contact page.', 'woodmart-child' ) }
+							value={ contactUrl }
+							onChange={ ( val ) => setAttributes( { contactUrl: val } ) }
+						/>
+					) }
+				</PanelBody>
 
-					{ currentNavItems.map( ( item, index ) => (
-						<Card key={ index } style={ { marginBottom: '10px', border: '1px solid #E1E8EC' } }>
-							<CardBody style={ { padding: '10px' } }>
-								<Flex justify="space-between" align="center">
-									<FlexItem>
-										<strong>{ item.title || __( '(Untitled)', 'woodmart-child' ) }</strong>
-										{ item.isDeals && <span style={ { color: '#E53935', marginLeft: '6px', fontSize: '11px' } }>[Deals]</span> }
-									</FlexItem>
-									<FlexItem>
-										<Button
-											isSmall
-											variant="tertiary"
-											onClick={ () => setEditingIndex( editingIndex === index ? null : index ) }
-										>
-											{ editingIndex === index ? __( 'Close', 'woodmart-child' ) : __( 'Edit', 'woodmart-child' ) }
-										</Button>
-									</FlexItem>
-								</Flex>
+				<PanelBody title={ __( 'Shop Link', 'woodmart-child' ) } initialOpen={ true }>
+					<TextControl
+						label={ __( 'Shop Link Label', 'woodmart-child' ) }
+						help={ __( 'Appears before the categories on desktop and in the mobile menu. Leave empty to hide it.', 'woodmart-child' ) }
+						value={ shopLabel }
+						onChange={ ( val ) => setAttributes( { shopLabel: val } ) }
+					/>
+					{ shopLabel && (
+						<TextControl
+							label={ __( 'Shop Link URL (Optional)', 'woodmart-child' ) }
+							help={ __( 'Leave blank to use the default WooCommerce Shop page.', 'woodmart-child' ) }
+							value={ shopUrl }
+							onChange={ ( val ) => setAttributes( { shopUrl: val } ) }
+						/>
+					) }
+				</PanelBody>
 
-								{ editingIndex === index && (
-									<div style={ { marginTop: '10px' } }>
-										<TextControl
-											label={ __( 'Label', 'woodmart-child' ) }
-											value={ item.title }
-											onChange={ ( val ) => handleNavItemChange( index, 'title', val ) }
-										/>
-										<TextControl
-											label={ __( 'URL', 'woodmart-child' ) }
-											value={ item.url }
-											onChange={ ( val ) => handleNavItemChange( index, 'url', val ) }
-										/>
-										<ToggleControl
-											label={ __( 'Style as Red Deals Accent', 'woodmart-child' ) }
-											checked={ !! item.isDeals }
-											onChange={ ( val ) => handleNavItemChange( index, 'isDeals', val ) }
-										/>
-										<Button
-											isDestructive
-											isSmall
-											variant="secondary"
-											onClick={ () => handleRemoveNavItem( index ) }
-										>
-											{ __( 'Delete Item', 'woodmart-child' ) }
-										</Button>
-									</div>
-								) }
-							</CardBody>
-						</Card>
+				{ /* Accessibility Labels (ARIA) */ }
+				<PanelBody title={ __( 'Accessibility Labels (ARIA)', 'woodmart-child' ) } initialOpen={ false }>
+					<TextControl
+						label={ __( 'Logo Home Label (Optional)', 'woodmart-child' ) }
+						help={ __( 'Leave blank to reuse Logo Alt Text.', 'woodmart-child' ) }
+						value={ homeAriaLabel }
+						onChange={ ( val ) => setAttributes( { homeAriaLabel: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Main Navigation Label', 'woodmart-child' ) }
+						value={ mainNavAriaLabel }
+						onChange={ ( val ) => setAttributes( { mainNavAriaLabel: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Mobile Menu Button Label', 'woodmart-child' ) }
+						value={ mobileToggleLabel }
+						onChange={ ( val ) => setAttributes( { mobileToggleLabel: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Mobile Drawer Label', 'woodmart-child' ) }
+						value={ mobileNavAriaLabel }
+						onChange={ ( val ) => setAttributes( { mobileNavAriaLabel: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Close Drawer Button Label', 'woodmart-child' ) }
+						value={ drawerCloseLabel }
+						onChange={ ( val ) => setAttributes( { drawerCloseLabel: val } ) }
+					/>
+					<TextControl
+						label={ __( 'Subcategories Toggle Label', 'woodmart-child' ) }
+						help={ __( 'Use %s where the category name should appear.', 'woodmart-child' ) }
+						value={ mobileSubmenuToggleFormat }
+						onChange={ ( val ) => setAttributes( { mobileSubmenuToggleFormat: val } ) }
+					/>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Custom Header Links', 'woodmart-child' ) } initialOpen={ false }>
+					<p>{ __( 'Links appear after Boutique and before the product categories. Enter both a name and a URL to display a link.', 'woodmart-child' ) }</p>
+					{ customLinks.map( ( link, index ) => (
+						<fieldset key={ index } style={ { marginBottom: '16px' } }>
+							<TextControl
+								label={ __( 'Link name', 'woodmart-child' ) }
+								value={ link.name }
+								onChange={ ( value ) => updateCustomLink( index, 'name', value ) }
+							/>
+							<TextControl
+								label={ __( 'Link URL', 'woodmart-child' ) }
+								placeholder="/example/"
+								value={ link.url }
+								onChange={ ( value ) => updateCustomLink( index, 'url', value ) }
+							/>
+							<Button isDestructive variant="tertiary" onClick={ () => setAttributes( {
+								customLinks: customLinks.filter( ( _, i ) => i !== index ),
+							} ) }>
+								{ __( 'Remove link', 'woodmart-child' ) }
+							</Button>
+						</fieldset>
 					) ) }
-
-					<Flex justify="space-between" style={ { marginTop: '12px' } }>
-						<Button variant="secondary" onClick={ handleAddNavItem }>
-							{ __( '+ Add Nav Item', 'woodmart-child' ) }
-						</Button>
-						<Button variant="tertiary" isDestructive onClick={ handleResetNavItems }>
-							{ __( 'Reset to Defaults', 'woodmart-child' ) }
-						</Button>
-					</Flex>
+					<Button variant="secondary" onClick={ () => setAttributes( {
+						customLinks: [ ...customLinks, { name: '', url: '' } ],
+					} ) }>
+						{ __( 'Add link', 'woodmart-child' ) }
+					</Button>
 				</PanelBody>
 			</InspectorControls>
 
@@ -350,6 +426,22 @@ export default function Edit( { attributes, setAttributes } ) {
 						<div className="qora-header-container qora-nav-container">
 							<nav className="qora-site-nav" aria-label={ __( 'Main Navigation Preview', 'woodmart-child' ) }>
 								<ul className="qora-nav-list">
+									{ shopLabel?.trim() && (
+										<li className="qora-nav-item">
+											<a href="#preview" className="qora-nav-link" onClick={ ( event ) => event.preventDefault() }>
+												{ shopLabel }
+											</a>
+										</li>
+									) }
+									{ customLinks.map( ( link, index ) => (
+										link.name?.trim() && link.url?.trim() && (
+											<li key={ `custom-${ index }` } className="qora-nav-item">
+												<a href="#preview" className="qora-nav-link" onClick={ ( event ) => event.preventDefault() }>
+													{ link.name }
+												</a>
+											</li>
+										)
+									) ) }
 									{ currentNavItems.map( ( item, index ) => {
 										const isDeals = item.isDeals && showDealsRed;
 										return (

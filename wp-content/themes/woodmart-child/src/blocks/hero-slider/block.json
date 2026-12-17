@@ -23,11 +23,15 @@
       "type": "number",
       "default": 6000
     },
+    "previewSlide": {
+      "type": "number",
+      "default": 0
+    },
     "slides": {
       "type": "array",
       "default": [
         {
-          "eyebrow": "",
+          "eyebrow": "REFURBISHED LAPTOPS",
           "headingPrimary": "Reliable\nPerformance.",
           "headingAccent": "A Brighter Tomorrow.",
           "subtitle": "Business-grade laptops. More value. Less waste.",
@@ -41,7 +45,7 @@
           ]
         },
         {
-          "eyebrow": "",
+          "eyebrow": "GAMING & POWER",
           "headingPrimary": "Level Up\nYour Game.",
           "headingAccent": "Built For Speed.",
           "subtitle": "Gaming laptops and custom desktops engineered for ultra-smooth frame rates.",
@@ -55,7 +59,7 @@
           ]
         },
         {
-          "eyebrow": "",
+          "eyebrow": "AUDIO & CREATOR",
           "headingPrimary": "Sound That\nMoves You.",
           "headingAccent": "Pure Clarity.",
           "subtitle": "Wireless headphones and ANC earbuds crafted for deep focus and crystal-clear calls.",

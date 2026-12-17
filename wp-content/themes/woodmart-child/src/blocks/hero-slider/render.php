@@ -10,11 +10,15 @@ defined( 'ABSPATH' ) || exit;
 $autoplay = isset( $attributes['autoplay'] ) ? (bool) $attributes['autoplay'] : true;
 $interval = isset( $attributes['interval'] ) && (int) $attributes['interval'] !== 6000 && (int) $attributes['interval'] !== 3500 ? (int) $attributes['interval'] : 7000;
 $slides   = ! empty( $attributes['slides'] ) && is_array( $attributes['slides'] ) ? $attributes['slides'] : array();
+$active_slide_index = isset( $attributes['previewSlide'] ) ? (int) $attributes['previewSlide'] : 0;
+if ( $active_slide_index < 0 || ( ! empty( $slides ) && $active_slide_index >= count( $slides ) ) ) {
+	$active_slide_index = 0;
+}
 
 if ( empty( $slides ) ) {
 	$slides = array(
 		array(
-			'eyebrow'        => '',
+			'eyebrow'        => 'REFURBISHED LAPTOPS',
 			'headingPrimary' => "Reliable\nPerformance.",
 			'headingAccent'  => 'A Brighter Tomorrow.',
 			'subtitle'       => 'Business-grade laptops. More value. Less waste.',
@@ -28,7 +32,7 @@ if ( empty( $slides ) ) {
 			),
 		),
 		array(
-			'eyebrow'        => '',
+			'eyebrow'        => 'GAMING & POWER',
 			'headingPrimary' => "Level Up\nYour Game.",
 			'headingAccent'  => 'Built For Speed.',
 			'subtitle'       => 'Gaming laptops and custom desktops engineered for ultra-smooth frame rates.',
@@ -42,7 +46,7 @@ if ( empty( $slides ) ) {
 			),
 		),
 		array(
-			'eyebrow'        => '',
+			'eyebrow'        => 'AUDIO & CREATOR',
 			'headingPrimary' => "Sound That\nMoves You.",
 			'headingAccent'  => 'Pure Clarity.',
 			'subtitle'       => 'Wireless headphones and ANC earbuds crafted for deep focus and crystal-clear calls.',
@@ -86,7 +90,7 @@ $render_feat_icon = function( $icon ) {
 <section class="qora-hero-section" data-autoplay="<?php echo $autoplay ? 'true' : 'false'; ?>" data-interval="<?php echo esc_attr( $interval ); ?>" aria-label="<?php esc_attr_e( 'Featured promotions', 'woodmart-child' ); ?>">
 	<div class="qora-hero-slides">
 		<?php foreach ( $slides as $idx => $slide ) :
-			$is_active       = ( 0 === $idx );
+			$is_active       = ( $active_slide_index === $idx );
 			$eyebrow         = isset( $slide['eyebrow'] ) ? $slide['eyebrow'] : '';
 			$heading_primary = isset( $slide['headingPrimary'] ) ? $slide['headingPrimary'] : '';
 			$heading_accent  = isset( $slide['headingAccent'] ) ? $slide['headingAccent'] : '';
@@ -110,6 +114,10 @@ $render_feat_icon = function( $icon ) {
 
 				<div class="qora-hero-container">
 					<div class="qora-hero-content">
+						<?php if ( ! empty( $eyebrow ) ) : ?>
+							<span class="qora-hero-eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
+						<?php endif; ?>
+
 						<h1 class="qora-hero-title">
 							<span class="qora-hero-title__primary"><?php echo nl2br( esc_html( $heading_primary ) ); ?></span>
 							<?php if ( $heading_accent ) : ?>
@@ -153,13 +161,14 @@ $render_feat_icon = function( $icon ) {
 		<div class="qora-hero-pagination" role="tablist" aria-label="<?php esc_attr_e( 'Slide navigation', 'woodmart-child' ); ?>">
 			<?php foreach ( $slides as $idx => $slide ) :
 				$num = str_pad( (string) ( $idx + 1 ), 2, '0', STR_PAD_LEFT );
+				$is_btn_active = ( $active_slide_index === $idx );
 				?>
 				<button
 					type="button"
-					class="qora-hero-page-btn<?php echo 0 === $idx ? ' is-active' : ''; ?>"
+					class="qora-hero-page-btn<?php echo $is_btn_active ? ' is-active' : ''; ?>"
 					data-slide-to="<?php echo esc_attr( $idx ); ?>"
 					role="tab"
-					aria-selected="<?php echo 0 === $idx ? 'true' : 'false'; ?>"
+					aria-selected="<?php echo $is_btn_active ? 'true' : 'false'; ?>"
 					aria-label="<?php echo esc_attr( sprintf( __( 'Slide %s', 'woodmart-child' ), $num ) ); ?>"
 				>
 					<span class="qora-hero-page-num"><?php echo esc_html( $num ); ?></span>

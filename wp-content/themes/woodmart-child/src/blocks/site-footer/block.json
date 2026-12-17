@@ -1,0 +1,151 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qora/site-footer",
+  "version": "1.0.0",
+  "title": "Qoralink Footer",
+  "category": "qoralink",
+  "description": "Global responsive footer with top trust bar, brand column, WooCommerce category links, customer service accordion, and copyright bar.",
+  "keywords": [
+    "footer",
+    "qoralink",
+    "trust",
+    "links",
+    "contact",
+    "categories"
+  ],
+  "textdomain": "woodmart-child",
+  "icon": "layout",
+  "supports": {
+    "html": false,
+    "align": ["full"],
+    "default": "full",
+    "inserter": true,
+    "reusable": false
+  },
+  "attributes": {
+    "showTrustBar": {
+      "type": "boolean",
+      "default": true
+    },
+    "trustItems": {
+      "type": "array",
+      "default": [
+        { "icon": "truck", "title": "FAST DELIVERY", "subtitle": "Across Morocco" },
+        { "icon": "card", "title": "SECURE PAYMENT", "subtitle": "CMI, cards & more" },
+        { "icon": "headset", "title": "24/7 SUPPORT", "subtitle": "We're here to help" },
+        { "icon": "warranty", "title": "OFFICIAL WARRANTY", "subtitle": "Genuine products" }
+      ]
+    },
+    "logoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "logoAlt": {
+      "type": "string",
+      "default": "Qoralink"
+    },
+    "brandDescription": {
+      "type": "string",
+      "default": "Premium tech, certified refurbished computers, and smart accessories engineered for performance, reliability, and everyday life in Morocco."
+    },
+    "contactAddress": {
+      "type": "string",
+      "default": "Morocco • Nationwide Express Delivery"
+    },
+    "contactPhone": {
+      "type": "string",
+      "default": "+212 6 00 00 00 00"
+    },
+    "contactEmail": {
+      "type": "string",
+      "default": "contact@qoralink.com"
+    },
+    "showSocials": {
+      "type": "boolean",
+      "default": true
+    },
+    "socialFacebook": {
+      "type": "string",
+      "default": "#"
+    },
+    "socialInstagram": {
+      "type": "string",
+      "default": "#"
+    },
+    "socialWhatsapp": {
+      "type": "string",
+      "default": "#"
+    },
+    "socialLinkedin": {
+      "type": "string",
+      "default": "#"
+    },
+    "categoriesTitle": {
+      "type": "string",
+      "default": "CATEGORIES"
+    },
+    "showDealsBadge": {
+      "type": "boolean",
+      "default": false
+    },
+    "dealsBadgeText": {
+      "type": "string",
+      "default": "Special Deals"
+    },
+    "dealsBadgeUrl": {
+      "type": "string",
+      "default": "/shop/?on_sale=1"
+    },
+    "promiseTrustTitle": {
+      "type": "string",
+      "default": "OUR PROMISE & TRUST"
+    },
+    "promiseTrustLinks": {
+      "type": "array",
+      "default": [
+        { "title": "Certified Quality Standard", "url": "/about-us/" },
+        { "title": "1-Year Official Warranty", "url": "/faqs/" },
+        { "title": "Cash on Delivery & Payment", "url": "/shipping/" },
+        { "title": "7-Day Easy Returns", "url": "/faqs/" }
+      ]
+    },
+    "helpOrdersTitle": {
+      "type": "string",
+      "default": "HELP & ORDERS"
+    },
+    "helpOrdersLinks": {
+      "type": "array",
+      "default": [
+        { "title": "Track Your Order", "url": "/track-order/" },
+        { "title": "Delivery & Shipping", "url": "/shipping/" },
+        { "title": "Frequently Asked Questions", "url": "/faqs/" },
+        { "title": "My Account & Orders", "url": "/my-account/" }
+      ]
+    },
+    "aboutLegalTitle": {
+      "type": "string",
+      "default": "ABOUT & LEGAL"
+    },
+    "aboutLegalLinks": {
+      "type": "array",
+      "default": [
+        { "title": "About Qoralink", "url": "/about-us/" },
+        { "title": "Contact & Support", "url": "/contact-us/" },
+        { "title": "Privacy Policy", "url": "/privacy-policy-2/" },
+        { "title": "Terms & Conditions", "url": "/privacy-policy-2/" }
+      ]
+    },
+    "copyrightBrand": {
+      "type": "string",
+      "default": "Qoralink"
+    },
+    "copyrightText": {
+      "type": "string",
+      "default": "All rights reserved. High-performance technology delivered across Morocco."
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

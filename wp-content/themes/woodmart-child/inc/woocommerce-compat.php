@@ -162,6 +162,7 @@ if ( ! function_exists( 'qora_cart_side_widget' ) ) {
 
 		if ( function_exists( 'woodmart_enqueue_js_script' ) ) {
 			woodmart_enqueue_js_script( 'cart-widget' );
+			woodmart_enqueue_js_script( 'on-remove-from-cart' );
 		}
 		if ( function_exists( 'woodmart_enqueue_inline_style' ) ) {
 			woodmart_enqueue_inline_style( 'header-cart-side' );

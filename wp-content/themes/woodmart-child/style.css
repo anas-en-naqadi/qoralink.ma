@@ -598,13 +598,18 @@ body.qora-drawer-open {
 }
 
 .qora-showcase-card__specs {
-	margin-bottom: 16px !important;
+	margin-bottom: 8px !important;
+}
+
+.qora-showcase-card__stock {
+	margin-top: auto !important;
+	margin-bottom: 8px !important;
 }
 
 .qora-showcase-card__footer {
-	padding-top: 12px !important;
+	padding-top: 10px !important;
 	border-top: 1px solid #F1F5F9 !important;
-	margin-top: auto !important;
+	margin-top: 0 !important;
 }
 
 @media (max-width: 767.98px) {
@@ -613,10 +618,13 @@ body.qora-drawer-open {
 		min-height: 285px !important;
 	}
 	.qora-showcase-card__specs {
-		margin-bottom: 12px !important;
+		margin-bottom: 6px !important;
+	}
+	.qora-showcase-card__stock {
+		margin-bottom: 6px !important;
 	}
 	.qora-showcase-card__footer {
-		padding-top: 10px !important;
+		padding-top: 8px !important;
 	}
 }
 
@@ -890,3 +898,1385 @@ button.qora-hero-page-btn.is-active .qora-hero-page-bar,
 	overflow: hidden !important;
 }
 
+/* ==========================================================================
+   Modern Responsive Qoralink Footer Architecture (Light Theme)
+   ========================================================================== */
+.qora-site-footer {
+	background-color: #FFFFFF !important;
+	color: #64748B !important;
+	font-family: var(--wd-text-font), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+	font-size: 14px !important;
+	line-height: 1.6 !important;
+	border-top: 1px solid #EAECEF !important;
+	position: relative !important;
+	z-index: 10 !important;
+	width: 100% !important;
+	margin-top: 0 !important;
+}
+
+.qora-footer__container {
+	max-width: var(--qora-container-max-w, 1320px) !important;
+	margin: 0 auto !important;
+	padding: 0 var(--qora-gutter, 24px) !important;
+	box-sizing: border-box !important;
+}
+
+/* 1. Top Trust & Guarantees Bar */
+.qora-footer__trust-bar {
+	background-color: #FAFAFA !important;
+	border-bottom: 1px solid #EAECEF !important;
+	padding: 26px 0 !important;
+}
+
+.qora-footer__trust-grid {
+	display: grid !important;
+	grid-template-columns: repeat(var(--qora-trust-cols, 4), minmax(0, 1fr)) !important;
+	gap: 24px !important;
+	align-items: center !important;
+}
+
+.qora-footer__trust-item {
+	display: flex !important;
+	align-items: center !important;
+	gap: 16px !important;
+	padding: 6px 14px !important;
+	border-right: 1px solid #EAECEF !important;
+	transition: transform 0.2s ease !important;
+}
+
+.qora-footer__trust-item:last-child {
+	border-right: none !important;
+}
+
+.qora-footer__trust-item:hover {
+	transform: translateY(-2px) !important;
+}
+
+.qora-footer__trust-icon-box {
+	width: 46px !important;
+	height: 46px !important;
+	min-width: 46px !important;
+	min-height: 46px !important;
+	border-radius: 12px !important;
+	background: #F0F7FA !important;
+	border: 1px solid rgba(78, 146, 168, 0.25) !important;
+	color: var(--wd-primary-color, #4EA8C5) !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.qora-footer__trust-item:hover .qora-footer__trust-icon-box {
+	background-color: var(--wd-primary-color, #4EA8C5) !important;
+	color: #ffffff !important;
+	border-color: var(--wd-primary-color, #4EA8C5) !important;
+}
+
+.qora-footer__trust-content {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 2px !important;
+	min-width: 0 !important;
+}
+
+.qora-footer__trust-title {
+	font-family: var(--wd-entities-font, var(--wd-title-font)) !important;
+	font-size: 13.5px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.04em !important;
+	text-transform: uppercase !important;
+	color: #07132B !important;
+	margin: 0 !important;
+	line-height: 1.25 !important;
+}
+
+.qora-footer__trust-subtitle {
+	font-size: 13px !important;
+	color: #64748B !important;
+	margin: 0 !important;
+	line-height: 1.3 !important;
+}
+
+/* 2. Main Footer Body */
+.qora-footer__main {
+	padding: 52px 0 44px !important;
+	background-color: #FFFFFF !important;
+}
+
+.qora-footer__grid,
+.qora-footer__grid--3col,
+.qora-footer__grid--4col,
+.qora-footer__grid--5col {
+	display: grid !important;
+	grid-template-columns: minmax(260px, 1.25fr) repeat(4, 205px) !important;
+	gap: 36px !important;
+	align-items: start !important;
+}
+
+@media (max-width: 1240px) and (min-width: 1025px) {
+	.qora-footer__grid,
+	.qora-footer__grid--3col,
+	.qora-footer__grid--4col,
+	.qora-footer__grid--5col {
+		grid-template-columns: minmax(220px, 1fr) repeat(4, 180px) !important;
+		gap: 24px !important;
+	}
+}
+
+.qora-footer__col {
+	display: flex !important;
+	flex-direction: column !important;
+	min-width: 0 !important;
+}
+
+.qora-footer__logo {
+	display: inline-flex !important;
+	align-items: center !important;
+	text-decoration: none !important;
+	margin-bottom: 16px !important;
+}
+
+.qora-footer__logo img,
+.qora-footer__logo-img {
+	height: 36px !important;
+	max-height: 36px !important;
+	width: auto !important;
+	max-width: 200px !important;
+	display: block !important;
+	object-fit: contain !important;
+}
+
+.qora-footer__logo .qora-logo-mark {
+	color: #07132B !important;
+}
+
+.qora-footer__logo .qora-logo-text {
+	color: var(--wd-primary-color, #4EA8C5) !important;
+}
+
+.qora-footer__about-text {
+	font-size: 13.5px !important;
+	line-height: 1.65 !important;
+	color: #64748B !important;
+	margin: 0 0 20px !important;
+	width: 100% !important;
+	max-width: 320px !important;
+}
+
+/* Accordion toggle styling on desktop (flat, inert) */
+.qora-footer__accordion-toggle {
+	background: none !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	width: 100% !important;
+	text-align: left !important;
+	cursor: default !important;
+	display: block !important;
+	color: inherit !important;
+}
+
+.qora-footer__accordion-icon {
+	display: none !important;
+}
+
+.qora-footer__contact-items {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 12px !important;
+	margin-bottom: 22px !important;
+}
+
+.qora-footer__contact-line {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	font-size: 13.5px !important;
+	color: #334155 !important;
+}
+
+.qora-footer__contact-line svg {
+	color: var(--wd-primary-color, #4EA8C5) !important;
+	flex-shrink: 0 !important;
+}
+
+.qora-footer__contact-line a {
+	color: #334155 !important;
+	text-decoration: none !important;
+	font-weight: 500 !important;
+	transition: color 0.18s ease !important;
+}
+
+.qora-footer__contact-line a:hover {
+	color: var(--wd-primary-color, #4EA8C5) !important;
+}
+
+.qora-footer__socials {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+}
+
+.qora-footer__social-btn {
+	width: 38px !important;
+	height: 38px !important;
+	border-radius: 10px !important;
+	background: #F1F5F9 !important;
+	border: 1px solid #E2E8F0 !important;
+	color: #475569 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	text-decoration: none !important;
+	transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.qora-footer__social-btn:hover {
+	background-color: var(--wd-primary-color, #4EA8C5) !important;
+	border-color: var(--wd-primary-color, #4EA8C5) !important;
+	color: #ffffff !important;
+	transform: translateY(-2px) !important;
+}
+
+/* Headings in Columns */
+.qora-footer__col-title {
+	font-family: var(--wd-entities-font, var(--wd-title-font)) !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.05em !important;
+	text-transform: uppercase !important;
+	color: #07132B !important;
+	margin: 0 0 20px !important;
+	position: relative !important;
+	padding-bottom: 10px !important;
+}
+
+.qora-footer__col-title::after {
+	content: "" !important;
+	position: absolute !important;
+	bottom: 0 !important;
+	left: 0 !important;
+	width: 28px !important;
+	height: 2px !important;
+	background-color: var(--wd-primary-color, #4EA8C5) !important;
+	border-radius: 2px !important;
+}
+
+/* Navigation Lists */
+.qora-footer__nav-list {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 12px !important;
+}
+
+.qora-footer__nav-list li a {
+	color: #64748B !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	text-decoration: none !important;
+	transition: color 0.18s ease, transform 0.18s ease !important;
+	display: inline-flex !important;
+	align-items: center !important;
+}
+
+.qora-footer__nav-list li a:hover {
+	color: var(--wd-primary-color, #4EA8C5) !important;
+	transform: translateX(4px) !important;
+}
+
+.qora-footer__deals-badge,
+.qora-footer__badge-link {
+	display: none !important;
+}
+
+/* Standalone payment badges */
+.qora-footer__payment-methods--standalone {
+	margin-top: 26px !important;
+	padding-top: 18px !important;
+	border-top: 1px dashed #E2E8F0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 8px !important;
+}
+
+.qora-footer__payment-label {
+	font-size: 12px !important;
+	color: #94A3B8 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.04em !important;
+	font-weight: 600 !important;
+}
+
+.qora-footer__payment-badges {
+	display: flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	flex-wrap: wrap !important;
+}
+
+.qora-pay-badge {
+	background: #F8FAFC !important;
+	border: 1px solid #E2E8F0 !important;
+	color: #475569 !important;
+	padding: 3px 9px !important;
+	border-radius: 6px !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.02em !important;
+}
+
+/* 3. Bottom Legal Bar */
+.qora-footer__bottom {
+	background-color: #FAFAFA !important;
+	border-top: 1px solid #EAECEF !important;
+	padding: 18px 0 !important;
+}
+
+.qora-footer__bottom-inner {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	text-align: left !important;
+	flex-wrap: wrap !important;
+	gap: 14px !important;
+}
+
+.qora-footer__bottom-inner--center {
+	justify-content: flex-start !important;
+	text-align: left !important;
+}
+
+.qora-footer__copyright {
+	font-size: 12.5px !important;
+	color: #64748B !important;
+	margin: 0 !important;
+	text-align: left !important;
+}
+
+.qora-footer__copyright strong {
+	color: #07132B !important;
+}
+
+.qora-footer__legal-links {
+	display: flex !important;
+	align-items: center !important;
+	gap: 12px !important;
+	font-size: 12.5px !important;
+}
+
+.qora-footer__legal-links a {
+	color: #64748B !important;
+	text-decoration: none !important;
+	transition: color 0.18s ease !important;
+}
+
+.qora-footer__legal-links a:hover {
+	color: var(--wd-primary-color, #4EA8C5) !important;
+}
+
+.qora-footer__dot {
+	color: #CBD5E1 !important;
+}
+
+/* ==========================================================================
+   Responsive Adaptations for Footer
+   ========================================================================== */
+@media (max-width: 1024px) {
+	.qora-footer__trust-grid {
+		grid-template-columns: repeat(2, 1fr) !important;
+		gap: 20px !important;
+	}
+
+	.qora-footer__trust-item {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	.qora-footer__trust-content {
+		width: auto !important;
+		min-width: 172px !important;
+		max-width: 240px !important;
+		flex: 0 1 200px !important;
+		text-align: left !important;
+	}
+
+	.qora-footer__trust-title,
+	.qora-footer__trust-subtitle {
+		white-space: normal !important;
+		overflow-wrap: break-word !important;
+	}
+
+	.qora-footer__trust-item:nth-child(2n),
+	.qora-footer__trust-item:last-child {
+		border-right: none !important;
+	}
+
+	.qora-footer__grid,
+	.qora-footer__grid--3col,
+	.qora-footer__grid--4col,
+	.qora-footer__grid--5col {
+		display: grid !important;
+		grid-template-columns: repeat(2, 1fr) !important;
+		gap: 32px 28px !important;
+	}
+
+	.qora-footer__col--brand {
+		grid-column: 1 / -1 !important;
+		max-width: 100% !important;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.qora-footer__trust-bar {
+		padding: 16px 0 !important;
+	}
+
+	.qora-footer__trust-grid {
+		display: flex !important;
+		flex-direction: column !important;
+		align-items: center !important;
+		width: 100% !important;
+		gap: 0 !important;
+	}
+
+	.qora-footer__trust-item {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: 100% !important;
+		border-right: none !important;
+		border-bottom: 1px solid #EAECEF !important;
+		padding: 14px 16px !important;
+		box-sizing: border-box !important;
+	}
+
+	.qora-footer__trust-icon-box {
+		width: 44px !important;
+		height: 44px !important;
+		min-width: 44px !important;
+		min-height: 44px !important;
+		flex-shrink: 0 !important;
+		margin-right: 14px !important;
+	}
+
+	.qora-footer__trust-content {
+		width: auto !important;
+		min-width: 172px !important;
+		max-width: 240px !important;
+		flex: 0 1 200px !important;
+		text-align: left !important;
+	}
+
+	.qora-footer__trust-title,
+	.qora-footer__trust-subtitle {
+		white-space: normal !important;
+		overflow-wrap: break-word !important;
+	}
+
+	.qora-footer__trust-item:last-child {
+		border-bottom: none !important;
+		padding-bottom: 6px !important;
+	}
+
+	.qora-footer__main {
+		padding: 32px 0 24px !important;
+	}
+
+	.qora-footer__grid,
+	.qora-footer__grid--3col,
+	.qora-footer__grid--4col,
+	.qora-footer__grid--5col {
+		display: flex !important;
+		flex-direction: column !important;
+		gap: 0 !important;
+	}
+
+	/* Column 1 (Brand) full width */
+	.qora-footer__col--brand {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin-bottom: 24px !important;
+	}
+
+	.qora-footer__about-text {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin-bottom: 18px !important;
+	}
+
+	/* Accordion columns: one under one */
+	.qora-footer__col--accordion {
+		width: 100% !important;
+		border-top: 1px solid #EAECEF !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	.qora-footer__col--accordion:last-child {
+		border-bottom: 1px solid #EAECEF !important;
+		margin-bottom: 28px !important;
+	}
+
+	.qora-footer__accordion-toggle {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: space-between !important;
+		width: 100% !important;
+		padding: 16px 0 !important;
+		background: transparent !important;
+		border: none !important;
+		cursor: pointer !important;
+		touch-action: manipulation !important;
+		-webkit-tap-highlight-color: transparent !important;
+	}
+
+	.qora-footer__accordion-toggle .qora-footer__col-title {
+		margin: 0 !important;
+		padding: 0 !important;
+		font-size: 13.5px !important;
+		font-weight: 700 !important;
+		letter-spacing: 0.05em !important;
+		text-transform: uppercase !important;
+		color: #07132B !important;
+	}
+
+	.qora-footer__accordion-toggle .qora-footer__col-title::after {
+		display: none !important;
+	}
+
+	.qora-footer__accordion-icon {
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: 28px !important;
+		height: 28px !important;
+		color: #64748B !important;
+		transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease !important;
+		flex-shrink: 0 !important;
+	}
+
+	.qora-footer__col--accordion.is-open .qora-footer__accordion-icon,
+	.qora-footer__accordion-toggle[aria-expanded="true"] .qora-footer__accordion-icon {
+		transform: rotate(180deg) !important;
+		color: var(--wd-primary-color, #4EA8C5) !important;
+	}
+
+	.qora-footer__accordion-content {
+		max-height: 0 !important;
+		overflow: hidden !important;
+		opacity: 0 !important;
+		visibility: hidden !important;
+		padding: 0 !important;
+		transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, padding 0.22s ease !important;
+	}
+
+	.qora-footer__col--accordion.is-open .qora-footer__accordion-content,
+	.qora-footer__accordion-toggle[aria-expanded="true"] + .qora-footer__accordion-content {
+		max-height: 520px !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+		padding-bottom: 16px !important;
+	}
+
+	.qora-footer__nav-list li a {
+		padding: 7px 0 !important;
+		display: flex !important;
+		font-size: 13.5px !important;
+	}
+
+	.qora-footer__bottom-inner {
+		flex-direction: column !important;
+		align-items: flex-start !important;
+		text-align: left !important;
+		gap: 8px !important;
+	}
+}
+
+/* ==========================================================================
+   PRODUCT SHOWCASE RESPONSIVE GRID OVERRIDES
+   ========================================================================== */
+.qora-product-showcase__grid {
+	display: grid !important;
+	grid-template-columns: repeat(var(--qora-prod-cols, 6), minmax(0, 1fr));
+	gap: 18px;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+.qora-showcase-card {
+	min-width: 0 !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+@media (max-width: 1200px) {
+	.qora-product-showcase__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+		gap: 16px !important;
+	}
+}
+
+@media (max-width: 991.98px) {
+	.qora-product-showcase__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+		gap: 14px !important;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.qora-product-showcase__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 10px !important;
+	}
+	.qora-showcase-card {
+		min-height: 295px !important;
+		padding: 10px !important;
+	}
+	.qora-showcase-card__media {
+		height: 120px !important;
+	}
+}
+
+@media (max-width: 360px) {
+	.qora-product-showcase__grid {
+		grid-template-columns: 1fr !important;
+		gap: 10px !important;
+	}
+}
+
+/* ==========================================================================
+   PRODUCT SHOWCASE & LOOP CARD LABELS, RATINGS, AND DISCOUNT STYLES
+   ========================================================================== */
+.qora-showcase-card__labels {
+	position: absolute !important;
+	top: 10px !important;
+	left: 10px !important;
+	right: auto !important;
+	bottom: auto !important;
+	z-index: 6 !important;
+	pointer-events: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.qora-showcase-card__labels .product-labels {
+	position: static !important;
+	top: auto !important;
+	left: auto !important;
+	inset: auto !important;
+	transform: none !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 4px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.qora-showcase-card .product-label {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-height: 0 !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	width: auto !important;
+	height: auto !important;
+	white-space: nowrap !important;
+	font-family: var(--wd-entities-font, var(--wd-title-font)) !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	padding: 4px 7px !important;
+	border-radius: 6px !important;
+	letter-spacing: 0.02em !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+	text-transform: uppercase !important;
+}
+
+.qora-showcase-card .product-label.onsale {
+	background-color: #E53935 !important;
+	color: #FFFFFF !important;
+}
+
+.qora-showcase-card .product-label.new {
+	background-color: var(--wd-primary-color, #4E92A8) !important;
+	color: #FFFFFF !important;
+}
+
+.qora-showcase-card .product-label.featured {
+	background-color: #F59E0B !important;
+	color: #FFFFFF !important;
+}
+
+.qora-showcase-card .product-label.out-of-stock {
+	background-color: #64748B !important;
+	color: #FFFFFF !important;
+}
+
+/* Star rating inside card */
+.qora-showcase-card__rating {
+	margin: 2px 0 6px !important;
+	line-height: 1 !important;
+}
+
+.qora-showcase-card__rating .star-rating {
+	font-size: 11px !important;
+	color: #EAB308 !important;
+	display: inline-block !important;
+}
+
+/* Strikethrough & Discount Price */
+.qora-showcase-card__price {
+	display: inline-flex !important;
+	align-items: baseline !important;
+	flex-wrap: wrap !important;
+	row-gap: 2px !important;
+	column-gap: 6px !important;
+}
+
+.qora-showcase-card__price del {
+	font-size: 11.5px !important;
+	font-weight: 500 !important;
+	color: #94A3B8 !important;
+	text-decoration: line-through !important;
+	opacity: 0.85 !important;
+}
+
+.qora-showcase-card__price ins {
+	font-size: 14.5px !important;
+	font-weight: 800 !important;
+	color: var(--wd-primary-color, #4E92A8) !important;
+	text-decoration: none !important;
+	background: transparent !important;
+	padding: 0 !important;
+}
+
+.qora-showcase-card__cart-btn--outofstock {
+	background-color: #E2E8F0 !important;
+	color: #94A3B8 !important;
+	cursor: not-allowed !important;
+}
+
+/* ==========================================================================
+   PROMO DUO (qora/promo-duo) MOBILE GLASSMORPHISM (STAYS ON LEFT)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+	.qora-promo-card {
+		min-height: 250px !important;
+		padding: 24px 20px !important;
+		align-items: center !important;
+	}
+
+	.qora-promo-card__bg img {
+		object-position: right center !important;
+	}
+
+	.qora-promo-card__overlay {
+		background: linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.18) 0%,
+			rgba(255, 255, 255, 0.08) 36%,
+			rgba(255, 255, 255, 0) 65%
+		), linear-gradient(
+			90deg,
+			rgba(7, 19, 43, 0.65) 0%,
+			rgba(7, 19, 43, 0.35) 42%,
+			rgba(7, 19, 43, 0) 68%
+		) !important;
+		-webkit-mask-image: linear-gradient(
+			90deg,
+			rgba(0, 0, 0, 1) 0%,
+			rgba(0, 0, 0, 0.95) 36%,
+			rgba(0, 0, 0, 0.55) 54%,
+			rgba(0, 0, 0, 0.15) 64%,
+			rgba(0, 0, 0, 0) 70%
+		) !important;
+		mask-image: linear-gradient(
+			90deg,
+			rgba(0, 0, 0, 1) 0%,
+			rgba(0, 0, 0, 0.95) 36%,
+			rgba(0, 0, 0, 0.55) 54%,
+			rgba(0, 0, 0, 0.15) 64%,
+			rgba(0, 0, 0, 0) 70%
+		) !important;
+		backdrop-filter: blur(14px) saturate(125%) !important;
+		-webkit-backdrop-filter: blur(14px) saturate(125%) !important;
+	}
+
+	.qora-promo-card__content {
+		max-width: clamp(170px, 58%, 240px) !important;
+	}
+
+	.qora-promo-card__eyebrow {
+		font-size: 10px !important;
+		margin-bottom: 8px !important;
+	}
+
+	.qora-promo-card__title {
+		font-size: clamp(20px, 5.2vw, 26px) !important;
+		margin-bottom: 8px !important;
+	}
+
+	.qora-promo-card__subtitle {
+		font-size: 13px !important;
+		line-height: 1.35 !important;
+		margin-bottom: 16px !important;
+	}
+
+	.qora-promo-card__cta {
+		padding: 9px 18px !important;
+		font-size: 12.5px !important;
+	}
+}
+
+
+
+
+
+
+
+/* ==========================================================================
+   HOMEPAGE PROTOTYPE BUTTONS & TYPOGRAPHY SYSTEM
+   Matched to High-Fidelity Design Specifications
+   ========================================================================== */
+
+/* 1. Global Modern Sans-Serif Typography Stack */
+:root {
+	--qora-proto-font-primary: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 2a. Main Hero Banner CTA Button (WoodMart Theme Settings Colors & Fonts) */
+.qora-hero-cta,
+a.qora-hero-cta {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	background-color: var(--btn-accented-bgcolor, var(--wd-primary-color)) !important;
+	color: var(--btn-accented-color, var(--btn-default-color, var(--color-white, #FFFFFF))) !important;
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13.5px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em !important;
+	padding: 10px 22px !important;
+	min-height: 40px !important;
+	border-radius: 8px !important;
+	text-decoration: none !important;
+	border: none !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+	transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+	cursor: pointer !important;
+}
+
+.qora-hero-cta span,
+a.qora-hero-cta span,
+.qora-hero-cta:hover span,
+a.qora-hero-cta:hover span,
+.qora-hero-cta:active span,
+a.qora-hero-cta:active span {
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	color: inherit !important;
+}
+
+.qora-hero-cta svg {
+	width: 15px !important;
+	height: 15px !important;
+	stroke: currentColor !important;
+	color: currentColor !important;
+	stroke-width: 2.2 !important;
+	transition: transform 0.2s ease !important;
+}
+
+.qora-hero-cta:hover,
+a.qora-hero-cta:hover {
+	background-color: var(--btn-accented-hover-bgcolor, var(--btn-default-hover-bgcolor, var(--wd-primary-color))) !important;
+	color: var(--btn-accented-hover-color, var(--btn-default-hover-color, var(--color-white, #FFFFFF))) !important;
+	filter: brightness(0.92);
+	transform: translateY(-2px) !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
+}
+
+.qora-hero-cta:hover svg {
+	stroke: currentColor !important;
+	color: currentColor !important;
+	transform: translateX(3px) !important;
+}
+
+.qora-hero-cta:active,
+a.qora-hero-cta:active {
+	transform: translateY(0) !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 2b. Promo Duo CTA Buttons (WoodMart Theme Settings Colors) */
+.qora-promo-card__cta,
+a.qora-promo-card__cta {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	background-color: var(--btn-accented-bgcolor, var(--wd-primary-color)) !important;
+	color: var(--btn-accented-color, var(--btn-default-color, var(--color-white, #FFFFFF))) !important;
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13.5px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em !important;
+	padding: 10px 22px !important;
+	min-height: 40px !important;
+	border-radius: 8px !important;
+	text-decoration: none !important;
+	border: none !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+	transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+	cursor: pointer !important;
+}
+
+.qora-promo-card__cta span,
+a.qora-promo-card__cta span,
+.qora-promo-card__cta:hover span,
+a.qora-promo-card__cta:hover span,
+.qora-promo-card__cta:active span,
+a.qora-promo-card__cta:active span {
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	color: inherit !important;
+}
+
+.qora-promo-card__cta svg {
+	width: 15px !important;
+	height: 15px !important;
+	stroke: currentColor !important;
+	color: currentColor !important;
+	stroke-width: 2.2 !important;
+	transition: transform 0.2s ease !important;
+}
+
+.qora-promo-card__cta:hover,
+a.qora-promo-card__cta:hover {
+	background-color: var(--btn-accented-hover-bgcolor, var(--btn-default-hover-bgcolor, var(--wd-primary-color))) !important;
+	color: var(--btn-accented-hover-color, var(--btn-default-hover-color, var(--color-white, #FFFFFF))) !important;
+	filter: brightness(0.92);
+	transform: translateY(-2px) !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
+}
+
+.qora-promo-card__cta:hover svg {
+	stroke: currentColor !important;
+	color: currentColor !important;
+	transform: translateX(3px) !important;
+}
+
+.qora-promo-card__cta:active,
+a.qora-promo-card__cta:active {
+	transform: translateY(0) !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 2c. Feature Banner CTA Button (Dynamic WoodMart Theme Settings Color) */
+.qora-feature-banner__cta,
+a.qora-feature-banner__cta {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	background-color: var(--btn-accented-bgcolor, var(--wd-primary-color)) !important;
+	color: #FFFFFF !important;
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13.5px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em !important;
+	padding: 10px 22px !important;
+	min-height: 40px !important;
+	border-radius: 8px !important;
+	text-decoration: none !important;
+	border: none !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+	transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+	cursor: pointer !important;
+}
+
+.qora-feature-banner__cta span,
+a.qora-feature-banner__cta span,
+.qora-feature-banner__cta:hover span,
+a.qora-feature-banner__cta:hover span,
+.qora-feature-banner__cta:active span,
+a.qora-feature-banner__cta:active span {
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	color: #FFFFFF !important;
+}
+
+.qora-feature-banner__cta svg {
+	width: 15px !important;
+	height: 15px !important;
+	stroke: #FFFFFF !important;
+	color: #FFFFFF !important;
+	stroke-width: 2.2 !important;
+	transition: transform 0.2s ease !important;
+}
+
+.qora-feature-banner__cta:hover,
+a.qora-feature-banner__cta:hover {
+	background-color: var(--btn-accented-hover-bgcolor, var(--btn-default-hover-bgcolor, var(--wd-primary-color))) !important;
+	color: #FFFFFF !important;
+	filter: brightness(0.92);
+	transform: translateY(-2px) !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+.qora-feature-banner__cta:hover svg {
+	stroke: #FFFFFF !important;
+	color: #FFFFFF !important;
+	transform: translateX(3px) !important;
+}
+
+.qora-feature-banner__cta:active,
+a.qora-feature-banner__cta:active,
+.qora-feature-banner__cta:focus,
+a.qora-feature-banner__cta:focus {
+	color: #FFFFFF !important;
+	transform: translateY(0) !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Feature Banner Checklist Icons (WoodMart Theme Settings Color) */
+.qora-feature-banner__icon {
+	color: var(--wd-primary-color) !important;
+}
+
+.qora-feature-banner__icon svg {
+	stroke: var(--wd-primary-color) !important;
+}
+
+/* 3. Product Card Cart Icon Button (WoodMart Theme Settings Color) */
+.qora-showcase-card__cart-btn,
+a.qora-showcase-card__cart-btn,
+.button.qora-showcase-card__cart-btn {
+	background-color: var(--wd-primary-color) !important;
+	color: #FFFFFF !important;
+	border-radius: 7px !important;
+	width: 34px !important;
+	height: 34px !important;
+	min-height: 34px !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+	transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.qora-showcase-card__cart-btn svg {
+	width: 17px !important;
+	height: 17px !important;
+	stroke: #FFFFFF !important;
+	stroke-width: 2 !important;
+}
+
+.qora-showcase-card__cart-btn:hover,
+a.qora-showcase-card__cart-btn:hover {
+	background-color: var(--wd-primary-color) !important;
+	color: #FFFFFF !important;
+	transform: scale(1.05) !important;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 4. Category Grid Arrow (WoodMart Theme Settings Color) */
+.qora-category-tile__arrow {
+	color: var(--wd-primary-color) !important;
+}
+
+.qora-category-tile__arrow svg {
+	stroke: var(--wd-primary-color) !important;
+	stroke-width: 2.2 !important;
+}
+
+.qora-category-tile:hover .qora-category-tile__arrow {
+	color: var(--wd-primary-color) !important;
+	transform: translateX(4px) !important;
+}
+
+.qora-category-tile:hover .qora-category-tile__arrow svg {
+	stroke: var(--wd-primary-color) !important;
+}
+
+/* 5. Typography Alignment with Prototype */
+
+/* A. Eyebrows (Hero, Feature Banner, Promo Cards) */
+.qora-hero-eyebrow,
+.qora-feature-banner__eyebrow,
+.qora-promo-card__eyebrow {
+	display: block !important;
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.12em !important;
+	text-transform: uppercase !important;
+	margin-bottom: 12px !important;
+}
+
+.qora-hero-eyebrow {
+	font-family: var(--qora-proto-font-primary) !important;
+	color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.qora-feature-banner__eyebrow {
+	color: #64748B !important;
+}
+
+.qora-promo-card__eyebrow {
+	color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* B. Hero Titles */
+.qora-hero-title {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: clamp(34px, 4.4vw, 54px) !important;
+	font-weight: 800 !important;
+	line-height: 1.08 !important;
+	letter-spacing: -0.03em !important;
+	margin: 0 0 16px !important;
+}
+
+.qora-hero-title__primary {
+	color: #FFFFFF !important;
+	font-weight: 800 !important;
+}
+
+.qora-hero-title__accent {
+	color: var(--wd-primary-color) !important;
+	font-weight: 800 !important;
+	margin-top: 4px !important;
+}
+
+.qora-hero-subtitle {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: clamp(14px, 1.2vw, 16px) !important;
+	font-weight: 400 !important;
+	color: rgba(255, 255, 255, 0.82) !important;
+	line-height: 1.5 !important;
+	margin: 0 0 24px !important;
+}
+
+/* C. Feature Badges in Hero */
+.qora-hero-feature__text strong {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	color: #FFFFFF !important;
+}
+
+.qora-hero-feature__text span {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.qora-hero-page-btn {
+	font-family: var(--qora-proto-font-primary) !important;
+}
+
+.qora-hero-page-btn.is-active .qora-hero-page-bar {
+	background: var(--wd-primary-color) !important;
+}
+
+/* D. Category Grid Typography */
+.qora-category-tile__title {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	color: #07132B !important;
+	letter-spacing: -0.01em !important;
+	line-height: 1.25 !important;
+}
+
+.qora-category-tile__subtitle {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 12.5px !important;
+	font-weight: 400 !important;
+	color: #64748B !important;
+	line-height: 1.35 !important;
+}
+
+/* E. Feature Banner (Workspace Essentials) */
+.qora-feature-banner__title {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: clamp(28px, 3.2vw, 42px) !important;
+	font-weight: 800 !important;
+	line-height: 1.08 !important;
+	color: #07132B !important;
+	letter-spacing: -0.03em !important;
+}
+
+.qora-feature-banner__subtitle {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 14.5px !important;
+	font-weight: 400 !important;
+	color: #475569 !important;
+	line-height: 1.5 !important;
+}
+
+.qora-feature-banner__label {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	color: #1E293B !important;
+}
+
+/* F. Product Showcase */
+.qora-product-showcase__main {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-weight: 800 !important;
+	color: #07132B !important;
+	letter-spacing: -0.02em !important;
+}
+
+.qora-product-showcase__subtitle {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	color: #64748B !important;
+}
+
+.qora-product-showcase__view-all {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	color: var(--wd-primary-color) !important;
+}
+
+.qora-product-showcase__view-all svg {
+	stroke: var(--wd-primary-color) !important;
+}
+
+.qora-product-showcase__view-all:hover {
+	color: var(--wd-primary-color) !important;
+}
+
+.qora-product-showcase__view-all:hover svg {
+	stroke: var(--wd-primary-color) !important;
+}
+
+/* Product Card Body */
+.qora-showcase-card__title {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	line-height: 1.3 !important;
+	color: #07132B !important;
+}
+
+.qora-showcase-card__price {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 14px !important;
+	font-weight: 800 !important;
+	color: var(--wd-primary-color) !important;
+}
+
+.qora-showcase-card__price ins {
+	color: var(--wd-primary-color) !important;
+	font-weight: 800 !important;
+}
+
+/* G. Promo Cards (Always Charged / Less Clutter. More Flow.) */
+.qora-promo-card__title {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: clamp(26px, 2.8vw, 36px) !important;
+	font-weight: 800 !important;
+	line-height: 1.08 !important;
+	letter-spacing: -0.03em !important;
+	color: #FFFFFF !important;
+}
+
+.qora-promo-card__subtitle {
+	font-family: var(--qora-proto-font-primary) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	color: rgba(255, 255, 255, 0.82) !important;
+	line-height: 1.45 !important;
+}
+
+
+/* ==========================================================================
+   PRODUCT CARD HOVER BEHAVIOR
+   - If secondary gallery image exists: smooth crossfade
+   - If single image only: smooth, subtle zoom (scale 1.05) with zero layout shift
+   ========================================================================== */
+.qora-showcase-card__media {
+	overflow: hidden !important;
+}
+
+.qora-showcase-card__media img {
+	transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+	will-change: transform, opacity;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+.qora-showcase-card:hover .qora-showcase-card__media:not(.has-hover-image) img,
+.wd-product:hover .qora-showcase-card__media:not(.has-hover-image) img {
+	transform: scale(1.05) !important;
+}
+
+
+/* ==========================================================================
+   PROMO DUO (2 BLOCS) FROSTED GLASS OVERLAY
+   - Genuine translucent frosted blur (100% transparent, zero tint, NO border)
+   - Straight vertical edge cutoff (ends at 50% width, completely borderless)
+   ========================================================================== */
+.qora-promo-card__overlay {
+	position: absolute !important;
+	top: 0 !important;
+	bottom: 0 !important;
+	left: 0 !important;
+	right: auto !important;
+	width: 50% !important;
+	background: transparent !important;
+	backdrop-filter: blur(16px) saturate(130%) !important;
+	-webkit-backdrop-filter: blur(16px) saturate(130%) !important;
+	border: none !important;
+	border-right: none !important;
+	box-shadow: none !important;
+	outline: none !important;
+	-webkit-mask-image: none !important;
+	mask-image: none !important;
+	z-index: 1 !important;
+	pointer-events: none !important;
+}
+
+.qora-promo-card__title {
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.qora-promo-card__subtitle {
+	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40) !important;
+}
+
+.qora-promo-card__eyebrow {
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+@media (max-width: 767.98px) {
+	.qora-promo-card__overlay {
+		width: 60% !important;
+		background: transparent !important;
+		border: none !important;
+		border-right: none !important;
+		box-shadow: none !important;
+		-webkit-mask-image: none !important;
+		mask-image: none !important;
+		backdrop-filter: blur(16px) saturate(130%) !important;
+		-webkit-backdrop-filter: blur(16px) saturate(130%) !important;
+	}
+}

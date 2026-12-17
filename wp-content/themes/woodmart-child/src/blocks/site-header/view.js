@@ -572,11 +572,12 @@
         const config = window.qoraHeaderConfig || {};
         const limit = Number(config.limit) || 5;
         const minChars = 1;
-        const i18n = Object.assign(
+        const baseI18n = Object.assign(
             {
                 searching: 'Searching products...',
                 noResults: 'No products found for',
                 viewAll: 'View all results',
+                clearSearch: 'Clear search',
                 suggestions: 'Suggested Products'
             },
             config.i18n || {}
@@ -662,12 +663,21 @@
                 return;
             }
 
+            const ds = container.dataset || {};
+            const i18n = {
+                searching: ds.searchSearching || baseI18n.searching,
+                noResults: ds.searchNoResults || baseI18n.noResults,
+                viewAll: ds.searchViewAll || baseI18n.viewAll,
+                clearSearch: ds.searchClearLabel || baseI18n.clearSearch,
+                suggestions: ds.searchSuggestions || baseI18n.suggestions
+            };
+
             let clearBtn = container.querySelector('.qora-search-clear');
             if (!clearBtn) {
                 clearBtn = document.createElement('button');
                 clearBtn.type = 'button';
                 clearBtn.className = 'qora-search-clear';
-                clearBtn.setAttribute('aria-label', 'Clear search');
+                clearBtn.setAttribute('aria-label', i18n.clearSearch);
                 clearBtn.hidden = true;
                 clearBtn.innerHTML =
                     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
@@ -680,6 +690,7 @@
                 dropdown.id = 'qora-search-listbox-' + containerIdx;
                 dropdown.className = 'qora-search-dropdown';
                 dropdown.setAttribute('role', 'listbox');
+                dropdown.setAttribute('aria-label', i18n.suggestions);
                 dropdown.hidden = true;
                 form.appendChild(dropdown);
             }

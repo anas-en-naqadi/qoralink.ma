@@ -26,7 +26,7 @@ define( 'DB_NAME', 'tempkcih_qora_link' );
 define( 'DB_USER', 'root' );
 
 /** Database password */
-define( 'DB_PASSWORD', '' );
+define( 'DB_PASSWORD', 'Anas2004' );
 
 /** Database hostname */
 define( 'DB_HOST', 'localhost' );

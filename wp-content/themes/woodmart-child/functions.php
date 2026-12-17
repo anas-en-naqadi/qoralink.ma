@@ -36,3 +36,6 @@ require_once QORA_INC_DIR . '/woocommerce-compat.php';
 
 // Data query helpers, category image fallbacks, and 12-slot product padding.
 require_once QORA_INC_DIR . '/helpers.php';
+
+// Product condition badge resolver (reads existing WooCommerce product_tag étiquettes).
+require_once QORA_INC_DIR . '/product-condition.php';

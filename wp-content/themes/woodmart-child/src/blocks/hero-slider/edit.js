@@ -4,13 +4,22 @@ import { PanelBody, TextControl, TextareaControl, ToggleControl, RangeControl, B
 import { useState } from '@wordpress/element';
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { autoplay = true, interval = 6000, slides = [] } = attributes;
-	const [ activeIndex, setActiveIndex ] = useState( 0 );
+	const { autoplay = true, interval = 6000, slides = [], previewSlide = 0 } = attributes;
+	const activeIndex = previewSlide < slides.length ? previewSlide : 0;
 	const blockProps = useBlockProps( { className: 'qora-hero-slider-editor' } );
+
+	const setPreview = ( idx ) => {
+		const target = Math.max( 0, Math.min( idx, slides.length - 1 ) );
+		setAttributes( { previewSlide: target } );
+	};
 
 	const updateSlide = ( index, key, value ) => {
 		const updated = slides.map( ( s, i ) => ( i === index ? { ...s, [ key ]: value } : s ) );
-		setAttributes( { slides: updated } );
+		const payload = { slides: updated };
+		if ( previewSlide !== index ) {
+			payload.previewSlide = index;
+		}
+		setAttributes( payload );
 	};
 
 	const updateFeature = ( slideIndex, featIndex, key, value ) => {
@@ -19,7 +28,11 @@ export default function Edit( { attributes, setAttributes } ) {
 			const feats = ( s.features || [] ).map( ( f, fi ) => ( fi === featIndex ? { ...f, [ key ]: value } : f ) );
 			return { ...s, features: feats };
 		} );
-		setAttributes( { slides: updatedSlides } );
+		const payload = { slides: updatedSlides };
+		if ( previewSlide !== slideIndex ) {
+			payload.previewSlide = slideIndex;
+		}
+		setAttributes( payload );
 	};
 
 	const currentSlide = slides[ activeIndex ] || slides[ 0 ] || {};
@@ -45,9 +58,24 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ slides.map( ( slide, idx ) => (
 					<PanelBody
 						key={ idx }
-						title={ `${ __( 'Slide', 'woodmart-child' ) } 0${ idx + 1 }: ${ slide.eyebrow || '' }` }
+						title={ `${ idx === activeIndex ? '👁️ ' : '' }${ __( 'Slide', 'woodmart-child' ) } 0${ idx + 1 }: ${ ( slide.headingPrimary || '' ).replace( /\n/g, ' ' ).slice( 0, 18 ) }` }
 						initialOpen={ idx === activeIndex }
+						onToggle={ ( isOpen ) => {
+							if ( isOpen ) {
+								setPreview( idx );
+							}
+						} }
 					>
+						<div style={ { marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: idx === activeIndex ? '#E6F4EA' : '#F1F5F9', padding: '8px 10px', borderRadius: '6px' } }>
+							<span style={ { fontSize: '12px', fontWeight: 600, color: idx === activeIndex ? '#137333' : '#475569' } }>
+								{ idx === activeIndex ? '🟢 Active Preview' : '⚪ Inactive' }
+							</span>
+							{ idx !== activeIndex && (
+								<Button size="small" variant="secondary" onClick={ () => setPreview( idx ) }>
+									👁️ Preview Slide
+								</Button>
+							) }
+						</div>
 						<TextControl
 							label={ __( 'Eyebrow Text', 'woodmart-child' ) }
 							value={ slide.eyebrow || '' }

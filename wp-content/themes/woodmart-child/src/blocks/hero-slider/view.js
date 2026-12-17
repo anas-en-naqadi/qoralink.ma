@@ -6,7 +6,11 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		const buttons = slider.querySelectorAll( '.qora-hero-page-btn' );
 		if ( slides.length <= 1 ) return;
 
+		const activeSlideEl = slider.querySelector( '.qora-hero-slide.is-active' );
 		let current = 0;
+		if ( activeSlideEl && activeSlideEl.hasAttribute( 'data-slide-index' ) ) {
+			current = parseInt( activeSlideEl.getAttribute( 'data-slide-index' ) || '0', 10 );
+		}
 		const autoplay = slider.getAttribute( 'data-autoplay' ) === 'true';
 		const rawInterval = parseInt( slider.getAttribute( 'data-interval' ) || '7000', 10 );
 		const intervalMs = ( rawInterval === 6000 || rawInterval === 3500 ) ? 7000 : rawInterval;

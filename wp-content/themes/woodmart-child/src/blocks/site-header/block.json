@@ -35,6 +35,30 @@
       "type": "string",
       "default": "Search for laptops, accessories, audio, and more..."
     },
+    "searchSuggestionsText": {
+      "type": "string",
+      "default": "Suggested Products"
+    },
+    "searchSearchingText": {
+      "type": "string",
+      "default": "Searching products..."
+    },
+    "searchNoResultsText": {
+      "type": "string",
+      "default": "No products found for"
+    },
+    "searchViewAllText": {
+      "type": "string",
+      "default": "View all results"
+    },
+    "searchClearLabel": {
+      "type": "string",
+      "default": "Clear search"
+    },
+    "searchSubmitLabel": {
+      "type": "string",
+      "default": "Search"
+    },
     "moroccoNoticeText": {
       "type": "string",
       "default": "Fast delivery across Morocco"
@@ -58,6 +82,86 @@
     "showCart": {
       "type": "boolean",
       "default": true
+    },
+    "accountLabel": {
+      "type": "string",
+      "default": "Account"
+    },
+    "wishlistLabel": {
+      "type": "string",
+      "default": "Wishlist"
+    },
+    "cartLabel": {
+      "type": "string",
+      "default": "Cart"
+    },
+    "trackOrderLabel": {
+      "type": "string",
+      "default": "Track Order"
+    },
+    "dealsLabel": {
+      "type": "string",
+      "default": "Deals"
+    },
+    "dealsUrl": {
+      "type": "string",
+      "default": "/shop/?on_sale=1"
+    },
+    "drawerTitle": {
+      "type": "string",
+      "default": "Categories"
+    },
+    "aboutLabel": {
+      "type": "string",
+      "default": "About Us"
+    },
+    "aboutUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "contactLabel": {
+      "type": "string",
+      "default": "Contact Us"
+    },
+    "contactUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "shopLabel": {
+      "type": "string",
+      "default": "Boutique"
+    },
+    "shopUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "customLinks": {
+      "type": "array",
+      "default": []
+    },
+    "homeAriaLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "mainNavAriaLabel": {
+      "type": "string",
+      "default": "Main Product Categories"
+    },
+    "mobileToggleLabel": {
+      "type": "string",
+      "default": "Toggle navigation menu"
+    },
+    "mobileNavAriaLabel": {
+      "type": "string",
+      "default": "Mobile Navigation"
+    },
+    "drawerCloseLabel": {
+      "type": "string",
+      "default": "Close navigation drawer"
+    },
+    "mobileSubmenuToggleFormat": {
+      "type": "string",
+      "default": "Toggle %s subcategories"
     },
     "navItems": {
       "type": "array",
